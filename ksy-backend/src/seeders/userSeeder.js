@@ -10,8 +10,9 @@ module.exports = async () => {
     name: "Administrator",
     username: "admin",
     password: hash,
-    status: "active",
+    status: true,
     createdBy: null,
+    updatedBy: null,
   });
 
   console.log("✅ Admin user seeded");
