@@ -16,8 +16,7 @@ exports.login = async (req, res) => {
   const user = await User.findOne({ username });
   if (!user) return res.status(400).json({ msg: "Invalid credentials" });
 
-  if (user.status !== "active")
-    return res.status(403).json({ msg: "User inactive" });
+  if (!user.status) return res.status(403).json({ msg: "User inactive" });
 
   const match = await bcrypt.compare(password, user.password);
   if (!match) return res.status(400).json({ msg: "Invalid credentials" });

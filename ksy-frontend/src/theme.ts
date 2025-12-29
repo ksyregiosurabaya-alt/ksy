@@ -1,8 +1,13 @@
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
-  typography: {
-    fontSize: 16,
+  palette: {
+    background: {
+      default: "#3A3D42",
+    },
+    primary: {
+      main: "#D12648",
+    },
   },
 });
 
