@@ -3,6 +3,7 @@ import { Alert, Box, Button, TextField, Typography } from "@mui/material";
 import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/api";
+import { internalPath } from "../../utils/constants";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -13,7 +14,7 @@ export default function Login() {
 
   useEffect(() => {
     if (token) {
-      navigate("/internal", { replace: true });
+      navigate(internalPath, { replace: true });
     }
   }, [token, navigate]);
 
@@ -31,7 +32,7 @@ export default function Login() {
       });
 
       localStorage.setItem("token", res.data.token);
-      navigate("/internal");
+      navigate(internalPath);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
       if (err.response) {
@@ -47,19 +48,15 @@ export default function Login() {
 
   return (
     <Box className="flex flex-col items-center">
-      <Typography variant="h3" component="h1" color="white">
+      <Typography variant="h4" component="h1" color="white">
         KSY - Admin Panel
       </Typography>
       <Box
-        className="w-full flex flex-col gap-6 rounded-xl bg-white mt-8 px-16 py-10"
+        className="flex flex-col gap-6 rounded-xl bg-white mt-8 p-8 w-[80%] md:w-100"
         component="form"
         onSubmit={handleSubmit}
       >
-        {error && (
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        )}
+        {error && <Alert severity="error">{error}</Alert>}
         <TextField
           label="Username"
           required
@@ -72,9 +69,8 @@ export default function Login() {
           required
           onChange={(event) => setPassword(event.target.value)}
         />
-
         <Button
-          className="bg-[#D12648]"
+          color="primary"
           style={{ letterSpacing: "4px" }}
           variant="contained"
           type="submit"

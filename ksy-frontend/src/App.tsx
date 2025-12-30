@@ -1,10 +1,21 @@
 import { Routes, Route } from "react-router-dom";
+import PrivateRoute from "./components/PrivateRoute";
 import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
   return (
     <Routes>
-      <Route path="/internal/login" element={<Login />} />
+      <Route path={internalLoginPath} element={<Login />} />
+      <Route
+        path={internalPath}
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }

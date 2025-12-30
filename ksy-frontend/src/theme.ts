@@ -8,6 +8,9 @@ const theme = createTheme({
     primary: {
       main: "#D12648",
     },
+    secondary: {
+      main: "#ffffff",
+    },
   },
 });
 
