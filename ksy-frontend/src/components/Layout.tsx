@@ -1,8 +1,15 @@
 import { Box, Card, Toolbar } from "@mui/material";
 import { Sidebar } from "./Sidebar";
 import { drawerWidth } from "../utils/constants";
+import {
+  CustomBreadcrumbs,
+  type BreadcrumbsItemProps,
+} from "./CustomBreadcrumbs";
 
-export const Layout = ({ children }: React.PropsWithChildren) => (
+export const Layout = ({
+  breadcrumbItems,
+  children,
+}: { breadcrumbItems?: BreadcrumbsItemProps[] } & React.PropsWithChildren) => (
   <Box className="flex">
     <Sidebar />
     <Box
@@ -11,12 +18,17 @@ export const Layout = ({ children }: React.PropsWithChildren) => (
         flexGrow: 1,
         p: 3,
         width: { sm: `calc(100% - ${drawerWidth}px)` },
-        bgcolor: "background.paper",
+        bgcolor: "info.light",
         minHeight: "100vh",
       }}
     >
       <Toolbar />
-      <Card className="w-full h-max p-4" variant="outlined">
+      {breadcrumbItems?.length && <CustomBreadcrumbs items={breadcrumbItems} />}
+      <Card
+        className="w-full h-max p-4"
+        variant="outlined"
+        sx={{ minHeight: "100vh" }}
+      >
         {children}
       </Card>
     </Box>

@@ -12,39 +12,70 @@ import {
 } from "@mui/material";
 import {
   Dashboard as DashboardIcon,
-  Settings as SettingsIcon,
-  Category as CategoryIcon,
-  LibraryBooks as MasterIcon,
+  Person,
   ExpandLess,
   ExpandMore,
 } from "@mui/icons-material";
-import { useState } from "react";
-import { drawerWidth } from "../utils/constants";
 import Logout from "@mui/icons-material/Logout";
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { drawerWidth, internalPath } from "../utils/constants";
 import { logout } from "../utils/auth";
+import theme from "../theme";
 
-const menuItems = [
-  { text: "Dashboard", icon: <DashboardIcon />, hasChild: false },
+interface MenuItemProps {
+  text: string;
+  icon: any;
+  hasChild: boolean;
+  path: string;
+}
+
+interface MenuProps extends MenuItemProps {
+  childItem?: MenuItemProps[];
+}
+
+const menuItems: MenuProps[] = [
   {
-    text: "Master",
-    icon: <MasterIcon />,
-    hasChild: true,
-    childItem: [
-      { text: "Categories", icon: <CategoryIcon />, hasChild: false },
-    ],
+    text: "Dashboard",
+    icon: <DashboardIcon />,
+    hasChild: false,
+    path: internalPath,
   },
-  { text: "Settings", icon: <SettingsIcon />, hasChild: false },
+  {
+    text: "User",
+    icon: <Person />,
+    hasChild: false,
+    path: `${internalPath}/user`,
+  },
 ];
 
 const ItemIcon = ({ children }: React.PropsWithChildren) => (
   <ListItemIcon style={{ color: "white" }}>{children}</ListItemIcon>
 );
 
+const listSx = {
+  "&:hover": {
+    backgroundColor: theme.palette.info.dark,
+  },
+  "&.Mui-selected": {
+    backgroundColor: theme.palette.primary.main,
+  },
+  "&.Mui-selected:hover": {
+    backgroundColor: theme.palette.primary.main,
+  },
+};
+
 export const DrawerItem = () => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const locationPath = useLocation().pathname;
 
   const handleClick = () => {
     setOpen(!open);
+  };
+
+  const handleClickNav = (path: string) => {
+    navigate(path);
   };
 
   const handleLogout = () => {
@@ -75,7 +106,11 @@ export const DrawerItem = () => {
             <Box key={item.text}>
               {item.hasChild ? (
                 <>
-                  <ListItemButton onClick={handleClick}>
+                  <ListItemButton
+                    selected={locationPath === item.path}
+                    onClick={handleClick}
+                    sx={listSx}
+                  >
                     <ItemIcon>{item.icon}</ItemIcon>
                     <ListItemText primary={item.text} />
                     {open ? <ExpandLess /> : <ExpandMore />}
@@ -83,7 +118,11 @@ export const DrawerItem = () => {
                   <Collapse in={open} timeout="auto" unmountOnExit>
                     {item.childItem?.map((childItem) => (
                       <List key={childItem.text} component="div" disablePadding>
-                        <ListItemButton sx={{ pl: 4 }}>
+                        <ListItemButton
+                          selected={locationPath === item.path}
+                          sx={{ pl: 4, ...listSx }}
+                          onClick={() => handleClickNav(item.path)}
+                        >
                           <ItemIcon>{childItem.icon}</ItemIcon>
                           <ListItemText primary={childItem.text} />
                         </ListItemButton>
@@ -92,7 +131,11 @@ export const DrawerItem = () => {
                   </Collapse>
                 </>
               ) : (
-                <ListItemButton>
+                <ListItemButton
+                  selected={locationPath === item.path}
+                  sx={listSx}
+                  onClick={() => handleClickNav(item.path)}
+                >
                   <ItemIcon>{item.icon}</ItemIcon>
                   <ListItemText primary={item.text} />
                 </ListItemButton>

@@ -9,7 +9,17 @@ const theme = createTheme({
       main: "#D12648",
     },
     secondary: {
+      main: "#F4BD63",
+      light: "#FCEE06",
+    },
+    info: {
       main: "#ffffff",
+      dark: "#1D2025",
+      light: "#E6E6E6",
+    },
+    text: {
+      primary: "#1D2025",
+      secondary: "#3A3D42",
     },
   },
 });

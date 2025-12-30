@@ -20,13 +20,12 @@ export const Appbar = ({ handleDrawerToggle }: AppbarProps) => (
       ml: { sm: `${drawerWidth}px` },
       boxShadow: "none",
       bgcolor: "background.primary",
-      color: "text.primary",
     }}
   >
     <Container className="flex justify-between">
       <Toolbar>
         <IconButton
-          color="secondary"
+          color="info"
           edge="start"
           onClick={handleDrawerToggle}
           sx={{ mr: 2, display: { sm: "none" } }}

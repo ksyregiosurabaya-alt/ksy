@@ -16,6 +16,14 @@ function App() {
           </PrivateRoute>
         }
       />
+      <Route
+        path={`${internalPath}/user`}
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }
