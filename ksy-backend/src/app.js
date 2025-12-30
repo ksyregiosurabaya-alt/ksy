@@ -17,6 +17,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => res.send("API KSY running"));
+app.use("/api/auth", require("./routes/authRoutes"));
 // app.use("/api/users", userRoutes);
 // app.use("/api/members", memberRoutes);
 // app.use("/api/banners", bannerRoutes);
