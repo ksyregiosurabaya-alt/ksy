@@ -25,7 +25,7 @@ import theme from "../theme";
 
 interface MenuItemProps {
   text: string;
-  icon: any;
+  icon: React.ReactNode;
   hasChild: boolean;
   path: string;
 }
@@ -36,13 +36,13 @@ interface MenuProps extends MenuItemProps {
 
 const menuItems: MenuProps[] = [
   {
-    text: "Dashboard",
+    text: "Dasbor",
     icon: <DashboardIcon />,
     hasChild: false,
     path: internalPath,
   },
   {
-    text: "User",
+    text: "Pengguna",
     icon: <Person />,
     hasChild: false,
     path: `${internalPath}/user`,
@@ -112,7 +112,10 @@ export const DrawerItem = () => {
                     sx={listSx}
                   >
                     <ItemIcon>{item.icon}</ItemIcon>
-                    <ListItemText primary={item.text} />
+                    <ListItemText
+                      primary={item.text}
+                      slotProps={{ primary: { fontWeight: "bold" } }}
+                    />
                     {open ? <ExpandLess /> : <ExpandMore />}
                   </ListItemButton>
                   <Collapse in={open} timeout="auto" unmountOnExit>
@@ -124,7 +127,10 @@ export const DrawerItem = () => {
                           onClick={() => handleClickNav(item.path)}
                         >
                           <ItemIcon>{childItem.icon}</ItemIcon>
-                          <ListItemText primary={childItem.text} />
+                          <ListItemText
+                            primary={childItem.text}
+                            slotProps={{ primary: { fontWeight: "bold" } }}
+                          />
                         </ListItemButton>
                       </List>
                     ))}
@@ -137,7 +143,10 @@ export const DrawerItem = () => {
                   onClick={() => handleClickNav(item.path)}
                 >
                   <ItemIcon>{item.icon}</ItemIcon>
-                  <ListItemText primary={item.text} />
+                  <ListItemText
+                    primary={item.text}
+                    slotProps={{ primary: { fontWeight: "bold" } }}
+                  />
                 </ListItemButton>
               )}
             </Box>

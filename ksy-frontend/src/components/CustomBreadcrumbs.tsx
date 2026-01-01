@@ -1,49 +1,62 @@
-import type { JSX } from "react";
-import { Box, Breadcrumbs, Link, Typography } from "@mui/material";
+import { Breadcrumbs, Link, Typography } from "@mui/material";
 import HomeIcon from "@mui/icons-material/Home";
+import { useLocation, Link as RouterLink } from "react-router-dom";
 
-export interface BreadcrumbsItemProps {
-  text: string;
-  href?: string;
-  icon?: JSX.Element;
-  isLink: boolean;
-}
-
-interface BreadcrumbsProps {
-  items: BreadcrumbsItemProps[];
-}
-
-export const breadcrumbs = {
-  dashboard: [{ text: "Dashboard", isLink: false, icon: <HomeIcon /> }],
+export const nameMap: Record<string, string> = {
+  user: "Pengguna",
+  add: "Tambah Data",
+  edit: "Edit Data",
 };
 
-export const CustomBreadcrumbs = ({ items }: BreadcrumbsProps) => (
-  <Breadcrumbs aria-label="breadcrumb">
-    <Box className="pb-4">
-      {items.map((item: BreadcrumbsItemProps) => {
-        return item.isLink ? (
-          <Link
-            key={item.text}
-            underline="hover"
-            color="inherit"
-            href={item.href}
-          >
-            {item.text}
-          </Link>
-        ) : (
-          <Box className="flex">
-            {item.icon}
-            <Typography
-              className="pl-2"
-              key={item.text}
-              variant="body1"
-              component="h1"
-            >
-              {item.text}
+export const CustomBreadcrumbs = () => {
+  const location = useLocation();
+  const pathnames = location.pathname.split("/").filter((path) => path);
+  const isObjectId = (path: string) => {
+    return !isNaN(Number(path)) || path.length > 20;
+  };
+
+  return (
+    pathnames.length > 1 && (
+      <Breadcrumbs aria-label="breadcrumb" separator="/" className="flex p-4">
+        <Link
+          underline="hover"
+          sx={{ display: "flex", alignItems: "center" }}
+          color="inherit"
+          component={RouterLink}
+          to="/"
+        >
+          <HomeIcon sx={{ mr: 0.5 }} fontSize="inherit" />
+          Dasbor
+        </Link>
+        {pathnames.map((value, index) => {
+          if (!index) return null;
+          if (isObjectId(value)) return null;
+
+          const to = `/${pathnames.slice(0, index + 1).join("/")}`;
+          const nextPath = pathnames[index + 1];
+          const isLastVisible =
+            index === pathnames.length - 1 ||
+            (nextPath && isObjectId(nextPath));
+          const displayName =
+            nameMap[value] || value.charAt(0).toUpperCase() + value.slice(1);
+
+          return isLastVisible ? (
+            <Typography key={to} color="text.primary" fontWeight="bold">
+              {displayName}
             </Typography>
-          </Box>
-        );
-      })}
-    </Box>
-  </Breadcrumbs>
-);
+          ) : (
+            <Link
+              key={to}
+              underline="hover"
+              color="inherit"
+              component={RouterLink}
+              to={to}
+            >
+              {displayName}
+            </Link>
+          );
+        })}
+      </Breadcrumbs>
+    )
+  );
+};

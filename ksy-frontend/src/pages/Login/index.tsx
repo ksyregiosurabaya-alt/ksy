@@ -37,7 +37,7 @@ export default function Login() {
       const err = error as AxiosError<{ message: string }>;
       if (err.response) {
         const serverMessage = err.response.data?.message;
-        setError(serverMessage || "Username atau Password salah");
+        setError(serverMessage || "Username atau Kata Sandi salah");
       } else if (err.request) {
         setError("Server tidak merespon. Pastikan server jalan.");
       } else {
@@ -64,7 +64,7 @@ export default function Login() {
           onChange={(event) => setUsername(event.target.value)}
         />
         <TextField
-          label="Password"
+          label="Kata Sandi"
           type="password"
           required
           onChange={(event) => setPassword(event.target.value)}
@@ -76,7 +76,7 @@ export default function Login() {
           type="submit"
           size="large"
         >
-          Login
+          Masuk
         </Button>
       </Box>
     </Box>

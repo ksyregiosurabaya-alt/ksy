@@ -22,6 +22,15 @@ const theme = createTheme({
       secondary: "#3A3D42",
     },
   },
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          fontWeight: 700,
+        },
+      },
+    },
+  },
 });
 
 export default theme;
