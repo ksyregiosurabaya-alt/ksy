@@ -3,6 +3,7 @@ import PrivateRoute from "./components/PrivateRoute";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import User from "./pages/User";
+import AddUser from "./pages/User/add";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -22,6 +23,14 @@ function App() {
         element={
           <PrivateRoute>
             <User />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/user/add`}
+        element={
+          <PrivateRoute>
+            <AddUser />
           </PrivateRoute>
         }
       />

@@ -32,6 +32,7 @@ export default function Login() {
       });
 
       localStorage.setItem("token", res.data.token);
+      localStorage.setItem("userId", res.data.user.id);
       navigate(internalPath);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
@@ -54,6 +55,7 @@ export default function Login() {
       <Box
         className="flex flex-col gap-6 rounded-xl bg-white mt-8 p-8 w-[80%] md:w-100"
         component="form"
+        autoComplete="off"
         onSubmit={handleSubmit}
       >
         {error && <Alert severity="error">{error}</Alert>}

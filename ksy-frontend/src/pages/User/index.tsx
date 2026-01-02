@@ -1,18 +1,14 @@
-import {
-  Alert,
-  Button,
-  Snackbar,
-  type SnackbarCloseReason,
-} from "@mui/material";
+import { Button } from "@mui/material";
 import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 import type { AxiosError } from "axios";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Layout } from "../../components/Layout";
 import api from "../../utils/api";
 import { internalPath } from "../../utils/constants";
 import { ActionRow } from "../../components/ActionRow";
-import { ListHeader } from "../../components/ListHeader";
+import { ContentHeader } from "../../components/ContentHeader";
+import { useSnackbar } from "../../context/Snackbar";
 
 interface User {
   _id: string;
@@ -25,16 +21,12 @@ interface User {
 
 export default function User() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { showSnackbar } = useSnackbar();
+  const successMessage = location.state?.successMessage;
   const [user, setUser] = useState<GridRowsProp>([]);
   const [loading, setLoading] = useState(false);
-  const [notif, setNotif] = useState<any>({
-    open: false,
-    severity: "success",
-    message: "",
-    vertical: "bottom",
-    horizontal: "right",
-  });
-  const { vertical, horizontal, message, open, severity } = notif;
+
   const columns: GridColDef[] = [
     {
       field: "no",
@@ -48,13 +40,13 @@ export default function User() {
     {
       field: "createdBy",
       headerName: "Dibuat Oleh",
-      valueGetter: (_, row) => row.createdBy || "Sistem",
+      valueGetter: (_, row) => row.createdBy?.name || "Sistem",
       flex: 1,
     },
     {
       field: "updatedBy",
       headerName: "Diperbaharui Oleh",
-      valueGetter: (_, row) => row.updatedBy || "-",
+      valueGetter: (_, row) => row.updatedBy?.name || "-",
       flex: 1,
     },
     {
@@ -75,6 +67,10 @@ export default function User() {
 
   useEffect(() => {
     fetchUser();
+    if (successMessage) {
+      showSnackbar(successMessage, "success");
+      window.history.replaceState({}, document.title);
+    }
   }, []);
 
   const fetchUser = async () => {
@@ -91,26 +87,10 @@ export default function User() {
       setUser(data);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
-      setNotif({
-        ...notif,
-        severity: "error",
-        open: !notif.open,
-        message: err.message,
-      });
+      showSnackbar(err.message, "error");
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleClose = (
-    _: React.SyntheticEvent | Event,
-    reason?: SnackbarCloseReason
-  ) => {
-    if (reason === "clickaway") {
-      return;
-    }
-
-    setNotif({ ...notif, open: !notif.open });
   };
 
   const handleEdit = (data: User) => {
@@ -128,22 +108,7 @@ export default function User() {
 
   return (
     <Layout>
-      <Snackbar
-        open={open}
-        anchorOrigin={{ vertical, horizontal }}
-        autoHideDuration={5000}
-        onClose={handleClose}
-      >
-        <Alert
-          onClose={handleClose}
-          severity={severity}
-          variant="filled"
-          sx={{ width: "100%" }}
-        >
-          {message}
-        </Alert>
-      </Snackbar>
-      <ListHeader
+      <ContentHeader
         title="Daftar Pengguna"
         pathLink={`${internalPath}/user/add`}
       />
