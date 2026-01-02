@@ -26,6 +26,10 @@ export default function User() {
   const successMessage = location.state?.successMessage;
   const [user, setUser] = useState<GridRowsProp>([]);
   const [loading, setLoading] = useState(false);
+  const [paginationModel, setPaginationModel] = useState({
+    page: 0,
+    pageSize: 10,
+  });
 
   const columns: GridColDef[] = [
     {
@@ -33,7 +37,9 @@ export default function User() {
       headerName: "No",
       width: 70,
       renderCell: (params) =>
-        params.api.getRowIndexRelativeToVisibleRows(params.id) + 1,
+        paginationModel.page * paginationModel.pageSize +
+        params.api.getRowIndexRelativeToVisibleRows(params.id) +
+        1,
     },
     { field: "username", headerName: "Username", flex: 1 },
     { field: "name", headerName: "Nama", flex: 1 },
@@ -126,6 +132,8 @@ export default function User() {
           },
         }}
         pageSizeOptions={[10, 25, 50, 100]}
+        paginationModel={paginationModel}
+        onPaginationModelChange={setPaginationModel}
         initialState={{
           pagination: {
             paginationModel: {
