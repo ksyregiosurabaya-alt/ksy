@@ -6,6 +6,7 @@ export const nameMap: Record<string, string> = {
   user: "Pengguna",
   add: "Tambah Data",
   edit: "Ubah Data",
+  view: "Detail Data",
 };
 
 export const CustomBreadcrumbs = () => {
