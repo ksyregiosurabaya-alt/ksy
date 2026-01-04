@@ -11,7 +11,7 @@ import { useSnackbar } from "../../context/Snackbar";
 import type { UserFormProps } from "../../interfaces/user";
 import { useLoading } from "../../context/Loading";
 
-export default function AddUser() {
+export default function ViewUser() {
   const { loading } = useLoading();
   const { showSnackbar } = useSnackbar();
   const { id } = useParams<{ id: string }>();
