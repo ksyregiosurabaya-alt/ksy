@@ -1,4 +1,4 @@
-import { LinearProgress, Box } from "@mui/material";
+import { LinearProgress, Box, Backdrop } from "@mui/material";
 import { useLoading } from "../context/Loading";
 
 const Loading = () => {
@@ -11,16 +11,9 @@ const Loading = () => {
       sx={{ position: "fixed", top: 0, left: 0, width: "100%", zIndex: 2000 }}
     >
       <LinearProgress sx={{ zIndex: 1301 }} />
-      <Box
-        sx={{
-          position: "fixed",
-          inset: 0,
-          backgroundColor: "rgba(0,0,0,0.6)",
-          zIndex: 1300,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
+      <Backdrop
+        sx={(theme) => ({ color: "#fff", zIndex: theme.zIndex.drawer + 1 })}
+        open={true}
       />
     </Box>
   );
