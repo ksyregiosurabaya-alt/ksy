@@ -6,6 +6,10 @@ import User from "./pages/User";
 import AddUser from "./pages/User/add";
 import EditUser from "./pages/User/edit";
 import ViewUser from "./pages/User/view";
+import Member from "./pages/Member";
+import AddMember from "./pages/Member/add";
+import EditMember from "./pages/Member/edit";
+import ViewMember from "./pages/Member/view";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -49,6 +53,38 @@ function App() {
         element={
           <PrivateRoute>
             <ViewUser />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/member`}
+        element={
+          <PrivateRoute>
+            <Member />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/member/add`}
+        element={
+          <PrivateRoute>
+            <AddMember />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/member/edit/:id`}
+        element={
+          <PrivateRoute>
+            <EditMember />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/member/view/:id`}
+        element={
+          <PrivateRoute>
+            <ViewMember />
           </PrivateRoute>
         }
       />

@@ -36,7 +36,8 @@ export default function EditUser() {
   const fetchUserData = async (id: string) => {
     try {
       const users = await api.get(`/user/${id}`);
-      setUserForm(users.data);
+      const { username, name } = users.data;
+      setUserForm({ ...userForm, username, name });
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
       showSnackbar(err.message, "error");
@@ -135,7 +136,7 @@ export default function EditUser() {
             type="submit"
             loading={loading}
             disabled={
-              (!!userForm.password && !userForm.confirmPassword) ||
+              (userForm.password && !userForm.confirmPassword) ||
               isPasswordMismatch ||
               loading
             }

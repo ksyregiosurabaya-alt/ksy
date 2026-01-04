@@ -15,6 +15,7 @@ import {
   Person,
   ExpandLess,
   ExpandMore,
+  Group,
 } from "@mui/icons-material";
 import Logout from "@mui/icons-material/Logout";
 import { useState } from "react";
@@ -46,6 +47,12 @@ const menuItems: MenuProps[] = [
     icon: <Person />,
     hasChild: false,
     path: `${internalPath}/user`,
+  },
+  {
+    text: "Anggota",
+    icon: <Group />,
+    hasChild: false,
+    path: `${internalPath}/member`,
   },
 ];
 

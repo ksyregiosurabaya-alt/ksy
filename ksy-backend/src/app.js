@@ -19,10 +19,10 @@ app.use(express.json());
 app.get("/", (req, res) => res.send("API KSY running"));
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/user", userRoutes);
-// app.use("/api/members", memberRoutes);
-// app.use("/api/banners", bannerRoutes);
-// app.use("/api/books", bookRoutes);
-// app.use("/api/contents", contentRoutes);
-// app.use("/api/pages", staticPageRoutes);
+app.use("/api/member", memberRoutes);
+// app.use("/api/banner", bannerRoutes);
+// app.use("/api/book", bookRoutes);
+// app.use("/api/content", contentRoutes);
+// app.use("/api/page", staticPageRoutes);
 
 module.exports = app;
