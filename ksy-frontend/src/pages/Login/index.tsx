@@ -27,7 +27,7 @@ export default function Login() {
     event.preventDefault();
 
     try {
-      setLoading(!loading);
+      setLoading(true);
       const result = await api.post("/auth/login", {
         username,
         password,
@@ -47,7 +47,7 @@ export default function Login() {
         setError("Terjadi kesalahan sistem.");
       }
     } finally {
-      setLoading(!loading);
+      setLoading(false);
     }
   };
 
@@ -66,13 +66,14 @@ export default function Login() {
         <TextField
           label="Username"
           required
-          placeholder="Username"
+          disabled={loading}
           onChange={(event) => setUsername(event.target.value)}
         />
         <TextField
           label="Kata Sandi"
           type="password"
           required
+          disabled={loading}
           onChange={(event) => setPassword(event.target.value)}
         />
         <Button
