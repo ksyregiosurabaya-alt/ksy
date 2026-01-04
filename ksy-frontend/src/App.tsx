@@ -4,6 +4,7 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import User from "./pages/User";
 import AddUser from "./pages/User/add";
+import EditUser from "./pages/User/edit";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -31,6 +32,14 @@ function App() {
         element={
           <PrivateRoute>
             <AddUser />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/user/edit/:id`}
+        element={
+          <PrivateRoute>
+            <EditUser />
           </PrivateRoute>
         }
       />

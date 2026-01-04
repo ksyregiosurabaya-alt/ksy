@@ -1,4 +1,3 @@
-import { Button } from "@mui/material";
 import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 import type { AxiosError } from "axios";
@@ -9,6 +8,7 @@ import { internalPath } from "../../utils/constants";
 import { ActionRow } from "../../components/ActionRow";
 import { ContentHeader } from "../../components/ContentHeader";
 import { useSnackbar } from "../../context/Snackbar";
+import { useLoading } from "../../context/Loading";
 
 interface User {
   _id: string;
@@ -22,10 +22,10 @@ interface User {
 export default function User() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { loading } = useLoading();
   const { showSnackbar } = useSnackbar();
   const successMessage = location.state?.successMessage;
   const [user, setUser] = useState<GridRowsProp>([]);
-  const [loading, setLoading] = useState(false);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
@@ -80,22 +80,12 @@ export default function User() {
   }, []);
 
   const fetchUser = async () => {
-    setLoading(true);
     try {
       const users = await api.get("/user");
-      let data = [];
-      if (!!users.data.length) {
-        data = users.data.map((data: User) => ({
-          ...data,
-          action: <Button>Edit</Button>,
-        }));
-      }
-      setUser(data);
+      setUser(users.data);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
       showSnackbar(err.message, "error");
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -121,8 +111,8 @@ export default function User() {
       <DataGrid
         rows={user}
         columns={columns}
-        loading={loading}
         getRowId={(row) => row._id}
+        loading={loading}
         showToolbar
         disableColumnResize
         slotProps={{

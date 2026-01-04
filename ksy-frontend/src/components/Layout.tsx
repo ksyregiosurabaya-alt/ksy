@@ -1,6 +1,7 @@
 import { Box, Card, Toolbar } from "@mui/material";
 import { Sidebar } from "./Sidebar";
 import { CustomBreadcrumbs } from "./CustomBreadcrumbs";
+import Loading from "./Loading";
 
 export const Layout = ({ children }: React.PropsWithChildren) => (
   <Box className="flex">
@@ -14,6 +15,7 @@ export const Layout = ({ children }: React.PropsWithChildren) => (
       }}
     >
       <Toolbar />
+      <Loading />
       <CustomBreadcrumbs />
       <Card
         className="w-full h-max p-4"

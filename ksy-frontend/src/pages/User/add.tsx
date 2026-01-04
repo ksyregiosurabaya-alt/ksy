@@ -8,17 +8,14 @@ import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { Link, useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
-
-interface UserFormProps {
-  username: string;
-  name: string;
-  password: string;
-}
+import type { UserFormProps } from "../../interfaces/user";
+import { useLoading } from "../../context/Loading";
 
 export default function AddUser() {
   const navigate = useNavigate();
+  const { loading } = useLoading();
   const { showSnackbar } = useSnackbar();
-  const userId = localStorage.getItem("userId");
+  const authId = localStorage.getItem("userId");
   const [userForm, setUserForm] = useState<UserFormProps>({
     username: "",
     name: "",
@@ -29,11 +26,11 @@ export default function AddUser() {
     event.preventDefault();
 
     try {
-      await api.post("/user", { ...userForm, createdBy: userId });
+      await api.post("/user", { ...userForm, createdBy: authId });
 
       navigate(`${internalPath}/user`, {
         state: {
-          successMessage: "Pengguna berhasil ditambahkan",
+          successMessage: "Berhasil menambahkan pengguna baru",
         },
       });
     } catch (error) {
@@ -54,6 +51,7 @@ export default function AddUser() {
         <TextField
           label="Nama"
           required
+          disabled={loading}
           onChange={(event) =>
             setUserForm({ ...userForm, name: event.target.value })
           }
@@ -61,6 +59,7 @@ export default function AddUser() {
         <TextField
           label="Username"
           required
+          disabled={loading}
           onChange={(event) =>
             setUserForm({ ...userForm, username: event.target.value })
           }
@@ -69,6 +68,7 @@ export default function AddUser() {
           label="Kata Sandi"
           type="password"
           required
+          disabled={loading}
           onChange={(event) =>
             setUserForm({ ...userForm, password: event.target.value })
           }
@@ -80,6 +80,7 @@ export default function AddUser() {
             variant="contained"
             startIcon={<ArrowBackIosNew />}
             sx={{ bgcolor: "info.dark" }}
+            disabled={loading}
           >
             Kembali
           </Button>
@@ -87,6 +88,8 @@ export default function AddUser() {
             color="success"
             variant="contained"
             type="submit"
+            loading={loading}
+            disabled={loading}
             startIcon={<Save />}
           >
             Simpan

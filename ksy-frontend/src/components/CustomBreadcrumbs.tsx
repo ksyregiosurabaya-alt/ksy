@@ -5,7 +5,7 @@ import { useLocation, Link as RouterLink } from "react-router-dom";
 export const nameMap: Record<string, string> = {
   user: "Pengguna",
   add: "Tambah Data",
-  edit: "Edit Data",
+  edit: "Ubah Data",
 };
 
 export const CustomBreadcrumbs = () => {
