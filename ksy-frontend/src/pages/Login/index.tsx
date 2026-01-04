@@ -9,6 +9,7 @@ export default function Login() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
 
@@ -26,13 +27,14 @@ export default function Login() {
     event.preventDefault();
 
     try {
-      const res = await api.post("/auth/login", {
+      setLoading(!loading);
+      const result = await api.post("/auth/login", {
         username,
         password,
       });
 
-      localStorage.setItem("token", res.data.token);
-      localStorage.setItem("userId", res.data.user.id);
+      localStorage.setItem("token", result.data.token);
+      localStorage.setItem("userId", result.data.user.id);
       navigate(internalPath);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
@@ -44,6 +46,8 @@ export default function Login() {
       } else {
         setError("Terjadi kesalahan sistem.");
       }
+    } finally {
+      setLoading(!loading);
     }
   };
 
@@ -73,6 +77,7 @@ export default function Login() {
         />
         <Button
           color="primary"
+          loading={loading}
           style={{ letterSpacing: "4px" }}
           variant="contained"
           type="submit"
