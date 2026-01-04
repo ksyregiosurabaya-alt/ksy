@@ -29,14 +29,17 @@ exports.createUser = async (req, res) => {
 };
 
 exports.getUsers = async (req, res) => {
-  const users = await User.find()
+  const users = await User.find({ status: true })
     .populate("createdBy", "name")
     .populate("updatedBy", "name");
   res.json(users);
 };
 
 exports.getUserById = async (req, res) => {
-  const user = await User.findById(req.params.id);
+  const user = await User.findOne({
+    _id: req.params.id,
+    status: true,
+  });
   res.json(user);
 };
 
@@ -66,6 +69,15 @@ exports.updateUser = async (req, res) => {
 };
 
 exports.deleteUser = async (req, res) => {
-  const user = await User.findByIdAndUpdate(req.params.id, { status: false });
-  res.json(user);
+  const { updatedBy } = req.body;
+
+  const user = await User.findByIdAndUpdate(req.params.id, {
+    status: false,
+    updatedBy,
+  });
+
+  res.status(200).json({
+    message: "Berhasil menghapus data pengguna",
+    user,
+  });
 };

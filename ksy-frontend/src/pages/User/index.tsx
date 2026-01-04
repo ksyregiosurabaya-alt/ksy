@@ -9,6 +9,7 @@ import { ActionRow } from "../../components/ActionRow";
 import { ContentHeader } from "../../components/ContentHeader";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
+import { ConfirmationDialog } from "../../components/ConfirmationDialog";
 
 interface User {
   _id: string;
@@ -24,12 +25,15 @@ export default function User() {
   const location = useLocation();
   const { loading } = useLoading();
   const { showSnackbar } = useSnackbar();
+  const authId = localStorage.getItem("userId");
   const successMessage = location.state?.successMessage;
   const [user, setUser] = useState<GridRowsProp>([]);
   const [paginationModel, setPaginationModel] = useState({
     page: 0,
     pageSize: 10,
   });
+  const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const columns: GridColDef[] = [
     {
@@ -97,9 +101,23 @@ export default function User() {
     navigate(`${internalPath}/user/view/${data._id}`);
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Hapus data ini?")) return;
-    await api.delete(`/users/${id}`);
+  const handleDelete = (id: string) => {
+    setOpenDeleteDialog(true);
+    setSelectedId(id);
+  };
+
+  const handleConfirmDelete = async () => {
+    try {
+      await api.patch(`/user/${selectedId}`, { updatedBy: authId });
+      showSnackbar("Berhasil menghapus data pengguna", "success");
+      fetchUser();
+    } catch (error) {
+      const err = error as AxiosError<{ message: string }>;
+      showSnackbar(err.message, "error");
+    } finally {
+      setOpenDeleteDialog(false);
+      setSelectedId(null);
+    }
   };
 
   return (
@@ -107,6 +125,13 @@ export default function User() {
       <ContentHeader
         title="Daftar Pengguna"
         pathLink={`${internalPath}/user/add`}
+      />
+      <ConfirmationDialog
+        open={openDeleteDialog}
+        title="Hapus data"
+        content="Apakah Anda yakin ingin menghapus data ini?"
+        handleClose={() => setOpenDeleteDialog(false)}
+        handleConfirm={handleConfirmDelete}
       />
       <DataGrid
         rows={user}
