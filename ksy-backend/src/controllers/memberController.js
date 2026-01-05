@@ -33,17 +33,14 @@ exports.createMember = async (req, res) => {
 };
 
 exports.getMembers = async (req, res) => {
-  const members = await Member.find({ status: true })
+  const members = await Member.find()
     .populate("createdBy", "name")
     .populate("updatedBy", "name");
   res.json(members);
 };
 
 exports.getMemberById = async (req, res) => {
-  const member = await Member.findOne({
-    _id: req.params.id,
-    status: true,
-  });
+  const member = await Member.findById(req.params.id);
   res.json(member);
 };
 

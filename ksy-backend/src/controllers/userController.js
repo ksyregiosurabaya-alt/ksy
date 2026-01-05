@@ -33,17 +33,14 @@ exports.createUser = async (req, res) => {
 };
 
 exports.getUsers = async (req, res) => {
-  const users = await User.find({ status: true })
+  const users = await User.find()
     .populate("createdBy", "name")
     .populate("updatedBy", "name");
   res.json(users);
 };
 
 exports.getUserById = async (req, res) => {
-  const user = await User.findOne({
-    _id: req.params.id,
-    status: true,
-  });
+  const user = await User.findById(req.params.id);
   res.json(user);
 };
 

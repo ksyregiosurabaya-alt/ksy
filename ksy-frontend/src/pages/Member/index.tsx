@@ -88,13 +88,14 @@ export default function Member() {
       sortable: false,
       filterable: false,
       width: 300,
-      renderCell: (params) => (
-        <ActionRow
-          onEdit={() => handleEdit(params.row)}
-          onView={() => handleView(params.row)}
-          onDelete={() => handleDelete(params.row._id)}
-        />
-      ),
+      renderCell: (params) =>
+        params.row.status && (
+          <ActionRow
+            onEdit={() => handleEdit(params.row)}
+            onView={() => handleView(params.row)}
+            onDelete={() => handleDelete(params.row._id)}
+          />
+        ),
     },
   ];
 

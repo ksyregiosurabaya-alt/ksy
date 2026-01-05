@@ -10,6 +10,7 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import { ConfirmationDialog } from "../../components/ConfirmationDialog";
+import { Chip } from "@mui/material";
 
 interface User {
   _id: string;
@@ -48,6 +49,27 @@ export default function User() {
     { field: "username", headerName: "Username", flex: 1 },
     { field: "name", headerName: "Nama", flex: 1 },
     {
+      field: "status",
+      headerName: "Status",
+      flex: 1,
+      renderCell: (params) =>
+        params.value ? (
+          <Chip
+            label="Aktif"
+            color="success"
+            variant="filled"
+            sx={{ fontWeight: "bold" }}
+          />
+        ) : (
+          <Chip
+            label="Tidak Aktif"
+            color="error"
+            variant="filled"
+            sx={{ fontWeight: "bold" }}
+          />
+        ),
+    },
+    {
       field: "createdBy",
       headerName: "Dibuat Oleh",
       valueGetter: (_, row) => row.createdBy?.name || "Sistem",
@@ -65,13 +87,14 @@ export default function User() {
       sortable: false,
       filterable: false,
       width: 300,
-      renderCell: (params) => (
-        <ActionRow
-          onEdit={() => handleEdit(params.row)}
-          onView={() => handleView(params.row)}
-          onDelete={() => handleDelete(params.row._id)}
-        />
-      ),
+      renderCell: (params) =>
+        params.row.status && (
+          <ActionRow
+            onEdit={() => handleEdit(params.row)}
+            onView={() => handleView(params.row)}
+            onDelete={() => handleDelete(params.row._id)}
+          />
+        ),
     },
   ];
 
