@@ -69,7 +69,7 @@ export default function EditUser() {
       });
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
-      showSnackbar(err.message, "error");
+      showSnackbar(err.response?.data.message || err.message, "error");
     }
   };
 

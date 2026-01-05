@@ -24,7 +24,11 @@ exports.createMember = async (req, res) => {
       member,
     });
   } catch (err) {
-    res.status(400).json({ message: err.message });
+    if (error.codeName === "DuplicateKey") {
+      res.status(400).json({ message: "Email sudah digunakan" });
+    } else {
+      res.status(400).json({ message: err.message });
+    }
   }
 };
 
@@ -44,40 +48,52 @@ exports.getMemberById = async (req, res) => {
 };
 
 exports.updateMember = async (req, res) => {
-  const { name, email, password, updatedBy } = req.body;
+  try {
+    const { name, email, password, updatedBy } = req.body;
 
-  if (!name || !email) {
-    return res.status(400).json({
-      message: "Nama atau email tidak boleh kosong",
+    if (!name || !email) {
+      return res.status(400).json({
+        message: "Nama atau email tidak boleh kosong",
+      });
+    }
+
+    let newData = { name, email, updatedBy };
+
+    if (password && password.trim() !== "") {
+      newData.password = await bcrypt.hash(password, 10);
+    }
+
+    const member = await Member.findByIdAndUpdate(req.params.id, newData, {
+      new: true,
     });
+
+    res.status(200).json({
+      message: "Berhasil memperbarui data anggota",
+      member,
+    });
+  } catch (error) {
+    if (error.codeName === "DuplicateKey") {
+      res.status(400).json({ message: "Email sudah digunakan" });
+    } else {
+      res.status(400).json({ message: err.message });
+    }
   }
-
-  let newData = { name, email, updatedBy };
-
-  if (password && password.trim() !== "") {
-    newData.password = await bcrypt.hash(password, 10);
-  }
-
-  const member = await Member.findByIdAndUpdate(req.params.id, newData, {
-    new: true,
-  });
-
-  res.status(200).json({
-    message: "Berhasil memperbarui data anggota",
-    member,
-  });
 };
 
 exports.deleteMember = async (req, res) => {
-  const { updatedBy } = req.body;
+  try {
+    const { updatedBy } = req.body;
 
-  const member = await Member.findByIdAndUpdate(req.params.id, {
-    status: false,
-    updatedBy,
-  });
+    const member = await Member.findByIdAndUpdate(req.params.id, {
+      status: false,
+      updatedBy,
+    });
 
-  res.status(200).json({
-    message: "Berhasil menghapus data anggota",
-    member,
-  });
+    res.status(200).json({
+      message: "Berhasil menghapus data anggota",
+      member,
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 };

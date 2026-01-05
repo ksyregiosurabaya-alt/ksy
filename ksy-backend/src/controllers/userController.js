@@ -23,8 +23,12 @@ exports.createUser = async (req, res) => {
       message: "Berhasil menambahkan pengguna baru",
       user,
     });
-  } catch (err) {
-    res.status(400).json({ message: err.message });
+  } catch (error) {
+    if (error.codeName === "DuplicateKey") {
+      res.status(400).json({ message: "Username sudah digunakan" });
+    } else {
+      res.status(400).json({ message: error.message });
+    }
   }
 };
 
@@ -44,40 +48,52 @@ exports.getUserById = async (req, res) => {
 };
 
 exports.updateUser = async (req, res) => {
-  const { name, username, password, updatedBy } = req.body;
+  try {
+    const { name, username, password, updatedBy } = req.body;
 
-  if (!name || !username) {
-    return res.status(400).json({
-      message: "Nama atau username tidak boleh kosong",
+    if (!name || !username) {
+      return res.status(400).json({
+        message: "Nama atau username tidak boleh kosong",
+      });
+    }
+
+    let newData = { name, username, updatedBy };
+
+    if (password && password.trim() !== "") {
+      newData.password = await bcrypt.hash(password, 10);
+    }
+
+    const user = await User.findByIdAndUpdate(req.params.id, newData, {
+      new: true,
     });
+
+    res.status(200).json({
+      message: "Berhasil memperbarui data pengguna",
+      user,
+    });
+  } catch (error) {
+    if (error.codeName === "DuplicateKey") {
+      res.status(400).json({ message: "Username sudah digunakan" });
+    } else {
+      res.status(400).json({ message: error.message });
+    }
   }
-
-  let newData = { name, username, updatedBy };
-
-  if (password && password.trim() !== "") {
-    newData.password = await bcrypt.hash(password, 10);
-  }
-
-  const user = await User.findByIdAndUpdate(req.params.id, newData, {
-    new: true,
-  });
-
-  res.status(200).json({
-    message: "Berhasil memperbarui data pengguna",
-    user,
-  });
 };
 
 exports.deleteUser = async (req, res) => {
-  const { updatedBy } = req.body;
+  try {
+    const { updatedBy } = req.body;
 
-  const user = await User.findByIdAndUpdate(req.params.id, {
-    status: false,
-    updatedBy,
-  });
+    const user = await User.findByIdAndUpdate(req.params.id, {
+      status: false,
+      updatedBy,
+    });
 
-  res.status(200).json({
-    message: "Berhasil menghapus data pengguna",
-    user,
-  });
+    res.status(200).json({
+      message: "Berhasil menghapus data pengguna",
+      user,
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
 };
