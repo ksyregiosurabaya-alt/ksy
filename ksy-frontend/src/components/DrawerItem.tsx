@@ -16,6 +16,7 @@ import {
   ExpandLess,
   ExpandMore,
   Group,
+  Book,
 } from "@mui/icons-material";
 import Logout from "@mui/icons-material/Logout";
 import { useState } from "react";
@@ -53,6 +54,12 @@ const menuItems: MenuProps[] = [
     icon: <Group />,
     hasChild: false,
     path: `${internalPath}/member`,
+  },
+  {
+    text: "Buku",
+    icon: <Book />,
+    hasChild: false,
+    path: `${internalPath}/book`,
   },
 ];
 

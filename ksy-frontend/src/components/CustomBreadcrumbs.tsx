@@ -4,6 +4,8 @@ import { useLocation, Link as RouterLink } from "react-router-dom";
 
 export const nameMap: Record<string, string> = {
   user: "Pengguna",
+  member: "Anggota",
+  book: "Buku",
   add: "Tambah Data",
   edit: "Ubah Data",
   view: "Detail Data",

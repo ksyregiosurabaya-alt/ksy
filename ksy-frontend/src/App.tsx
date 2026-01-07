@@ -10,6 +10,8 @@ import Member from "./pages/Member";
 import AddMember from "./pages/Member/add";
 import EditMember from "./pages/Member/edit";
 import ViewMember from "./pages/Member/view";
+import Book from "./pages/Book";
+import AddBook from "./pages/Book/add";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -85,6 +87,22 @@ function App() {
         element={
           <PrivateRoute>
             <ViewMember />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/book`}
+        element={
+          <PrivateRoute>
+            <Book />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/book/add`}
+        element={
+          <PrivateRoute>
+            <AddBook />
           </PrivateRoute>
         }
       />

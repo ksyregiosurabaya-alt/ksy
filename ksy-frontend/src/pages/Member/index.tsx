@@ -2,25 +2,16 @@ import { DataGrid, type GridRowsProp, type GridColDef } from "@mui/x-data-grid";
 import { useEffect, useState } from "react";
 import type { AxiosError } from "axios";
 import { useLocation, useNavigate } from "react-router-dom";
+import { Chip } from "@mui/material";
 import { Layout } from "../../components/Layout";
-import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import { ActionRow } from "../../components/ActionRow";
 import { ContentHeader } from "../../components/ContentHeader";
+import { ConfirmationDialog } from "../../components/ConfirmationDialog";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
-import { ConfirmationDialog } from "../../components/ConfirmationDialog";
-import { Chip } from "@mui/material";
-
-interface Member {
-  _id: string;
-  email: string;
-  name: string;
-  status: boolean;
-  createdBy: string;
-  updatedBy: string;
-  action: React.ReactNode;
-}
+import type { Member } from "../../interfaces/member";
+import api from "../../utils/api";
+import { internalPath } from "../../utils/constants";
 
 export default function Member() {
   const navigate = useNavigate();
@@ -148,6 +139,7 @@ export default function Member() {
     <Layout>
       <ContentHeader
         title="Daftar Anggota"
+        isLink
         pathLink={`${internalPath}/member/add`}
       />
       <ConfirmationDialog
@@ -164,6 +156,7 @@ export default function Member() {
         loading={loading}
         showToolbar
         disableColumnResize
+        isRowSelectable={() => false}
         slotProps={{
           loadingOverlay: {
             variant: "linear-progress",
