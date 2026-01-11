@@ -1,12 +1,10 @@
-import dotenv from "dotenv";
-import sharp from "sharp";
-import { supabase } from "../config/supabase.js";
-import { v4 as uuidv4 } from "uuid";
-import formidable from "formidable";
+require("dotenv").config();
+const sharp = require("sharp");
+const supabase = require("../config/supabase");
+const uuidv4 = require("uuid");
+const formidable = require("formidable");
 
-dotenv.config();
-
-export const uploadEditorImage = async (req, res) => {
+exports.uploadEditorImage = async (req, res) => {
   try {
     const form = formidable({ multiples: false });
 

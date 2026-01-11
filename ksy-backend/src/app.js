@@ -1,9 +1,10 @@
 require("dotenv").config();
 const express = require("express");
-const cors = require("cors");
 const connectDB = require("./config/db");
-const supabase = require("./config/supabase");
+const corsMiddleware = require("./middlewares/cors");
+const auth = require("./middlewares/auth");
 
+const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const memberRoutes = require("./routes/memberRoutes");
 const bannerRoutes = require("./routes/bannerRoutes");
@@ -15,16 +16,19 @@ const uploadRoutes = require("./routes/uploadRoutes");
 connectDB();
 
 const app = express();
-app.use(cors());
+
+app.use(corsMiddleware);
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get("/", (req, res) => res.send("API KSY running"));
-app.use("/api/auth", require("./routes/authRoutes"));
-app.use("/api/user", userRoutes);
-app.use("/api/member", memberRoutes);
-app.use("/api/banner", bannerRoutes);
-app.use("/api/book", bookRoutes);
-app.use("/api/upload", uploadRoutes);
+app.use("/api/auth", authRoutes);
+
+app.use("/api/user", auth, userRoutes);
+app.use("/api/member", auth, memberRoutes);
+app.use("/api/banner", auth, bannerRoutes);
+app.use("/api/book", auth, bookRoutes);
+app.use("/api/upload", auth, uploadRoutes);
 // app.use("/api/content", contentRoutes);
 // app.use("/api/page", staticPageRoutes);
 

@@ -1,11 +1,9 @@
-import dotenv from "dotenv";
-import sharp from "sharp";
-import { supabase } from "../config/supabase.js";
-import { v4 as uuidv4 } from "uuid";
+require("dotenv").config();
+const sharp = require("sharp");
+const supabase = require("../config/supabase");
+const uuidv4 = require("uuid");
 
-dotenv.config();
-
-export const uploadImageWebp = async (file, folder) => {
+const uploadImageWebp = async (file, folder) => {
   if (!file) return null;
 
   const fileName = `${folder}/${uuidv4()}.webp`;
@@ -26,3 +24,5 @@ export const uploadImageWebp = async (file, folder) => {
 
   return data.publicUrl;
 };
+
+module.exports = uploadImageWebp;
