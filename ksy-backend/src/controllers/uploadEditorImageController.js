@@ -11,7 +11,6 @@ export const uploadEditorImage = async (req, res) => {
     const form = formidable({ multiples: false });
 
     form.parse(req, async (err, fields, files) => {
-      console.log(files);
       if (err) return res.status(400).json({ message: err.message });
 
       const file = files.image[0];

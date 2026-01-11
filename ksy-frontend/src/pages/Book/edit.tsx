@@ -140,7 +140,6 @@ export default function EditBook() {
       if (file) {
         formData.append("file", file);
       }
-      console.log(bookForm);
 
       await api.put(`/book/${id}`, formData, {
         headers: {

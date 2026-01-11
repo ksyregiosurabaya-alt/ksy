@@ -1,8 +1,12 @@
 const Banner = require("../models/bannerModel");
 const { normalizeFields } = require("../utils/normalizeFields");
+const { uploadImageWebp } = require("../utils/uploadImageWebp");
+const mongoose = require("mongoose");
 const formidable = require("formidable").IncomingForm;
 
 exports.createBanner = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
   try {
     const form = new formidable();
 
@@ -10,29 +14,48 @@ exports.createBanner = async (req, res) => {
       const file = Object.keys(files).length > 0 ? files.file[0] : null;
       const { title, order, createdBy } = normalizeFields(fields);
 
-      if (!title || !order) {
+      if (!title || !order || !file) {
         return res.status(400).json({
           message: "Semua kolom wajib diisi",
         });
       }
 
-      const imageUrl = file
-        ? await uploadImageWebp(file, "banners")
-        : "https://placehold.co/300x450";
+      const imageUrl = await uploadImageWebp(file, "banners");
 
-      const banner = await Banner.create({
-        title,
-        imageUrl,
+      const bannerWithSelectionOrder = await Banner.findOne({
         order,
-        createdBy,
+        status: true,
       });
+      if (bannerWithSelectionOrder) {
+        await Banner.updateMany(
+          { status: true, order: { $gte: Number(order) } },
+          { $inc: { order: 1 } },
+          { session }
+        );
+      }
 
+      const banner = await Banner.create(
+        [
+          {
+            title,
+            imageUrl,
+            order,
+            createdBy,
+          },
+        ],
+        { session }
+      );
+
+      await session.commitTransaction();
+      session.endSession();
       res.status(201).json({
         message: "Berhasil menambahkan banner baru",
         banner,
       });
     });
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     res.status(400).json({ message: error.message });
   }
 };
@@ -46,6 +69,11 @@ exports.getBanners = async (req, res) => {
 
 exports.getBannerById = async (req, res) => {
   const banner = await Banner.findOne({ _id: req.params.id, status: true });
+  res.json(banner);
+};
+
+exports.getTotalBanner = async (req, res) => {
+  const banner = await Banner.countDocuments({ status: true });
   res.json(banner);
 };
 
@@ -96,7 +124,7 @@ exports.publishBanner = async (req, res) => {
 
     res.status(200).json({
       message: "Berhasil mengubah status publikasi banner",
-      book,
+      banner,
     });
   } catch (error) {
     res.status(400).json({ message: error.message });
