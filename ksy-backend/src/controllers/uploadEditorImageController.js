@@ -1,7 +1,6 @@
 require("dotenv").config();
 const sharp = require("sharp");
 const supabase = require("../config/supabase");
-const uuidv4 = require("uuid");
 const formidable = require("formidable").IncomingForm;
 
 exports.uploadEditorImage = async (req, res) => {
@@ -14,7 +13,7 @@ exports.uploadEditorImage = async (req, res) => {
       const file = files.image[0];
       if (!file) return res.status(400).json({ message: "No image" });
 
-      const fileName = `editor/${uuidv4.v4()}.webp`;
+      const fileName = `editor/${crypto.randomUUID()}.webp`;
       const bucketName = process.env.SUPABASE_BUCKET_NAME;
       const webpBuffer = await sharp(file.filepath)
         .webp({ quality: 80 })
