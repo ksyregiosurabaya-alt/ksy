@@ -17,6 +17,7 @@ import {
   ExpandMore,
   Group,
   Book,
+  ViewCarousel,
 } from "@mui/icons-material";
 import Logout from "@mui/icons-material/Logout";
 import { useState } from "react";
@@ -56,16 +57,16 @@ const menuItems: MenuProps[] = [
     path: `${internalPath}/member`,
   },
   {
+    text: "Banner",
+    icon: <ViewCarousel />,
+    hasChild: false,
+    path: `${internalPath}/banner`,
+  },
+  {
     text: "Buku",
     icon: <Book />,
     hasChild: false,
     path: `${internalPath}/book`,
-  },
-  {
-    text: "Banner",
-    icon: <Book />,
-    hasChild: false,
-    path: `${internalPath}/banner`,
   },
 ];
 
