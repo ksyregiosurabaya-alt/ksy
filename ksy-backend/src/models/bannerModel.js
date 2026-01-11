@@ -4,7 +4,7 @@ const BannerSchema = new Schema(
   {
     title: { type: String, required: true, maxlength: 150 },
     imageUrl: { type: String, required: true },
-    order: { type: Number, default: 0 },
+    order: { type: Number, required: true, default: 1, unique: true },
     isPublished: { type: Boolean, default: false },
     status: { type: Boolean, default: true },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },

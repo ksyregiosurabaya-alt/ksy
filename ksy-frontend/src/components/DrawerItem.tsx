@@ -61,6 +61,12 @@ const menuItems: MenuProps[] = [
     hasChild: false,
     path: `${internalPath}/book`,
   },
+  {
+    text: "Banner",
+    icon: <Book />,
+    hasChild: false,
+    path: `${internalPath}/banner`,
+  },
 ];
 
 const ItemIcon = ({ children }: React.PropsWithChildren) => (

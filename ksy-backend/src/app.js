@@ -22,7 +22,7 @@ app.get("/", (req, res) => res.send("API KSY running"));
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/user", userRoutes);
 app.use("/api/member", memberRoutes);
-// app.use("/api/banner", bannerRoutes);
+app.use("/api/banner", bannerRoutes);
 app.use("/api/book", bookRoutes);
 app.use("/api/upload", uploadRoutes);
 // app.use("/api/content", contentRoutes);
