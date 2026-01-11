@@ -12,6 +12,12 @@ const BookPageSchema = new Schema(
   { timestamps: true }
 );
 
-BookPageSchema.index({ bookId: 1, pageNumber: 1 }, { unique: true });
+BookPageSchema.index(
+  { bookId: 1, pageNumber: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { status: true },
+  }
+);
 
 module.exports = model("BookPage", BookPageSchema);

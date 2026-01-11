@@ -5,7 +5,6 @@ import { Box } from "@mui/material";
 import { Cancel } from "@mui/icons-material";
 
 interface InputFileUploadProps {
-  file: File | null;
   preview: string | null;
   handleFileChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   handleCancelUpload: () => void;
@@ -24,14 +23,13 @@ const VisuallyHiddenInput = styled("input")({
 });
 
 export const InputFileUpload = ({
-  file,
   preview,
   handleFileChange,
   handleCancelUpload,
 }: InputFileUploadProps) => {
   return (
     <>
-      {file && preview ? (
+      {preview ? (
         <Box className="flex gap-2">
           <Box className="h-75" component="img" src={preview} alt="Preview" />
           <Cancel

@@ -5,6 +5,29 @@ const { uploadImageWebp } = require("../utils/uploadImageWebp");
 const mongoose = require("mongoose");
 const formidable = require("formidable").IncomingForm;
 
+exports.getBooks = async (req, res) => {
+  const books = await Book.find({ status: true })
+    .populate("createdBy", "name")
+    .populate("updatedBy", "name");
+  res.json(books);
+};
+
+exports.getBookById = async (req, res) => {
+  const book = await Book.findOne({
+    _id: req.params.id,
+    status: true,
+  });
+  res.json(book);
+};
+
+exports.getBookPagesByBookId = async (req, res) => {
+  const bookId = req.params.id;
+  const bookPages = await BookPage.find({ bookId, status: true })
+    .populate("createdBy", "name")
+    .populate("updatedBy", "name");
+  res.json(bookPages);
+};
+
 exports.createBook = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
@@ -66,55 +89,116 @@ exports.createBook = async (req, res) => {
   }
 };
 
-exports.getBooks = async (req, res) => {
-  const books = await Book.find({ status: true })
-    .populate("createdBy", "name")
-    .populate("updatedBy", "name");
-  res.json(books);
-};
-
-exports.getBookById = async (req, res) => {
-  const book = await Book.findOne({
-    _id: req.params.id,
-    status: true,
-  });
-  res.json(book);
-};
-
 exports.updateBook = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
 
   try {
-    const { book, pages, updatedBy } = req.body;
+    const form = new formidable();
 
-    await Book.findByIdAndUpdate(
-      req.params.id,
-      { ...book, updatedBy },
-      { session }
-    );
+    form.parse(req, async (error, fields, files) => {
+      const bookId = req.params.id;
+      const file = Object.keys(files).length > 0 ? files.file[0] : null;
+      const {
+        title,
+        author,
+        description,
+        coverUrl,
+        updatedBy,
+        pages,
+        totalPages,
+      } = normalizeFields(fields);
+      if (!title) {
+        return res.status(400).json({
+          message: "Judul wajib diisi",
+        });
+      }
 
-    if (Array.isArray(pages)) {
-      for (const page of pages) {
-        await BookPage.findOneAndUpdate(
-          { _id: page.id, status: true },
+      let newCoverUrl = "https://placehold.co/300x450";
+      if (coverUrl) {
+        newCoverUrl = coverUrl;
+      }
+      if (file) {
+        newCoverUrl = await uploadImageWebp(file, "covers");
+      }
+
+      const book = await Book.findByIdAndUpdate(
+        bookId,
+        {
+          title,
+          author,
+          description,
+          coverUrl: newCoverUrl,
+          totalPages: parseInt(totalPages),
+          updatedBy,
+        },
+        { session }
+      );
+
+      const existingPages = await BookPage.find(
+        { bookId, status: true },
+        null,
+        { session }
+      );
+
+      const bookPages = JSON.parse(pages);
+      const incomingIds = bookPages
+        .filter((bookPage) => bookPage._id)
+        .map((bookPage) => bookPage._id.toString());
+
+      const deletedPages = existingPages.filter(
+        (page) => !incomingIds.includes(page._id.toString())
+      );
+
+      if (deletedPages.length > 0) {
+        await BookPage.updateMany(
+          { _id: { $in: deletedPages.map((page) => page._id) } },
           {
-            pageNumber: page.pageNumber,
-            content: page.content,
-            updatedBy: updatedBy,
+            status: false,
+            updatedBy,
           },
           { session }
         );
       }
-    }
 
-    await session.commitTransaction();
-    res.json({ message: "Buku berhasil diperbarui" });
+      for (const bookPage of bookPages) {
+        if (bookPage.bookId) {
+          await BookPage.findOneAndUpdate(
+            { _id: bookPage._id, status: true },
+            {
+              pageNumber: bookPage.pageNumber,
+              content: bookPage.content,
+              updatedBy,
+            },
+            { session }
+          );
+        }
+      }
+
+      const newPages = bookPages.filter((bookPage) => !bookPage.bookId);
+
+      if (newPages.length > 0) {
+        const insertData = newPages.map((page) => ({
+          bookId,
+          pageNumber: page.pageNumber,
+          content: page.content,
+          createdBy: updatedBy,
+        }));
+
+        await BookPage.insertMany(insertData, { session });
+      }
+
+      await session.commitTransaction();
+      session.endSession();
+      res.status(200).json({
+        message: "Berhasil memperbarui data buku",
+        book,
+      });
+    });
   } catch (error) {
     await session.abortTransaction();
-    res.status(500).json({ message: err.message });
-  } finally {
     session.endSession();
+    res.status(500).json({ message: err.message });
   }
 };
 
@@ -139,13 +223,14 @@ exports.publishBook = async (req, res) => {
 exports.deleteBook = async (req, res) => {
   try {
     const { updatedBy } = req.body;
+    const bookId = req.params.id;
 
-    const book = await Book.findByIdAndUpdate(req.params.id, {
+    const book = await Book.findByIdAndUpdate(bookId, {
       status: false,
       updatedBy,
     });
     const bookPages = await BookPage.updateMany(
-      { bookId: req.params.id },
+      { bookId },
       { status: false, updatedBy }
     );
 

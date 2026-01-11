@@ -179,7 +179,7 @@ export default function AddBook() {
     setOpenBookPageModal(true);
   };
 
-  const handleConfirmDelete = async () => {
+  const handleConfirmDelete = () => {
     const newBookPage = bookPage.filter((page) => page._id !== selectedId);
     setBookPage(newBookPage);
     showSnackbar("Berhasil menghapus isi buku", "success");
@@ -372,7 +372,6 @@ export default function AddBook() {
         <Typography fontWeight="bold">Cover Buku</Typography>
         <Box className="w-100 md:w-[30%]">
           <InputFileUpload
-            file={file}
             preview={preview}
             handleFileChange={handleFileChange}
             handleCancelUpload={handleCancelUpload}
