@@ -84,7 +84,11 @@ exports.createBook = async (req, res) => {
   } catch (error) {
     await session.abortTransaction();
     session.endSession();
-    res.status(400).json({ message: error.message });
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
+      res.status(400).json({ message: "Halaman buku sudah digunakan" });
+    } else {
+      res.status(400).json({ message: error.message });
+    }
   }
 };
 
@@ -189,7 +193,11 @@ exports.updateBook = async (req, res) => {
   } catch (error) {
     await session.abortTransaction();
     session.endSession();
-    res.status(500).json({ message: err.message });
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
+      res.status(400).json({ message: "Halaman buku sudah digunakan" });
+    } else {
+      res.status(400).json({ message: error.message });
+    }
   }
 };
 

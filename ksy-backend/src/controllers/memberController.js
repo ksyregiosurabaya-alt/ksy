@@ -23,11 +23,11 @@ exports.createMember = async (req, res) => {
       message: "Berhasil menambahkan anggota baru",
       member,
     });
-  } catch (err) {
-    if (error.codeName === "DuplicateKey") {
+  } catch (error) {
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Email sudah digunakan" });
     } else {
-      res.status(400).json({ message: err.message });
+      res.status(400).json({ message: error.message });
     }
   }
 };
@@ -69,7 +69,7 @@ exports.updateMember = async (req, res) => {
       member,
     });
   } catch (error) {
-    if (error.codeName === "DuplicateKey") {
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Email sudah digunakan" });
     } else {
       res.status(400).json({ message: err.message });

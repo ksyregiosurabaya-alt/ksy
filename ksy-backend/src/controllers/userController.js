@@ -24,7 +24,8 @@ exports.createUser = async (req, res) => {
       user,
     });
   } catch (error) {
-    if (error.codeName === "DuplicateKey") {
+    console.log(error);
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Username sudah digunakan" });
     } else {
       res.status(400).json({ message: error.message });
@@ -69,7 +70,7 @@ exports.updateUser = async (req, res) => {
       user,
     });
   } catch (error) {
-    if (error.codeName === "DuplicateKey") {
+    if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Username sudah digunakan" });
     } else {
       res.status(400).json({ message: error.message });
