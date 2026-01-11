@@ -1,6 +1,6 @@
 const Book = require("../models/bookModel");
 const BookPage = require("../models/bookPageModel");
-const { normalizeFields } = require("../utils/normalizeFields");
+const normalizeFields = require("../utils/normalizeFields");
 const uploadImageWebp = require("../utils/uploadImageWebp");
 const mongoose = require("mongoose");
 const formidable = require("formidable").IncomingForm;

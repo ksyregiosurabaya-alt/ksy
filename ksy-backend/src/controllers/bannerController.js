@@ -1,5 +1,5 @@
 const Banner = require("../models/bannerModel");
-const { normalizeFields } = require("../utils/normalizeFields");
+const normalizeFields = require("../utils/normalizeFields");
 const uploadImageWebp = require("../utils/uploadImageWebp");
 const mongoose = require("mongoose");
 const formidable = require("formidable").IncomingForm;
