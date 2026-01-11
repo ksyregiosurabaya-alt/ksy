@@ -45,7 +45,6 @@ export default function AddBook() {
     author: "",
     description: "",
     coverUrl: "",
-    totalPages: 0,
   });
   const [bookPageForm, setBookPageForm] =
     useState<BookPageFormProps>(bookPageFormDefault);
@@ -237,18 +236,6 @@ export default function AddBook() {
             <Box className="h-75" component="img" src={preview} alt="Preview" />
           )}
         </Box>
-        <TextField
-          label="Total Halaman"
-          type="number"
-          value={bookForm.totalPages || ""}
-          disabled={true}
-          onChange={(event) =>
-            setBookForm({
-              ...bookForm,
-              totalPages: parseInt(event.target.value),
-            })
-          }
-        />
         <ContentHeader title="Daftar Isi Buku" />
         <DataGrid
           rows={bookPage}

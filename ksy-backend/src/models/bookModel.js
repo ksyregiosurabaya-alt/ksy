@@ -6,7 +6,6 @@ const BookSchema = new Schema(
     author: { type: String, maxlength: 150 },
     description: { type: String },
     coverUrl: { type: String },
-    totalPages: { type: Number },
     isPublished: { type: Boolean, default: false },
     status: { type: Boolean, default: true },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },

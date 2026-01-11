@@ -10,7 +10,6 @@ module.exports = async () => {
     author: "Komunitas Sahabat Yesus",
     description: "Kumpulan renungan harian.",
     coverUrl: "https://placehold.co/300x450",
-    totalPages: 100,
     isPublished: true,
     status: true,
     createdBy: null,

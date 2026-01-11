@@ -3,7 +3,6 @@ export interface BookFormProps {
   author: string;
   description: string;
   coverUrl: string;
-  totalPages: number;
 }
 
 export interface Book {
@@ -12,7 +11,6 @@ export interface Book {
   author: string;
   description: string;
   coverUrl: string;
-  totalPages: number;
   isPublished: boolean;
   createdBy: string;
   updatedBy: string;

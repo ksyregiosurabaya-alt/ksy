@@ -48,7 +48,6 @@ export default function AddBook() {
     author: "",
     description: "",
     coverUrl: "",
-    totalPages: 0,
   });
   const [bookPageForm, setBookPageForm] =
     useState<BookPageFormProps>(bookPageFormDefault);
@@ -113,7 +112,6 @@ export default function AddBook() {
       formData.append("title", bookForm.title);
       formData.append("author", bookForm.author);
       formData.append("description", bookForm.description);
-      formData.append("totalPages", bookForm.totalPages.toString());
       formData.append("pages", JSON.stringify(bookPage));
       formData.append("createdBy", authId || "");
 
@@ -377,17 +375,6 @@ export default function AddBook() {
             handleCancelUpload={handleCancelUpload}
           />
         </Box>
-        <TextField
-          label="Total Halaman"
-          type="number"
-          disabled={loading}
-          onChange={(event) =>
-            setBookForm({
-              ...bookForm,
-              totalPages: parseInt(event.target.value),
-            })
-          }
-        />
         <ContentHeader title="Daftar Isi Buku" handleClick={handleAddPage} />
         <DataGrid
           rows={bookPage}

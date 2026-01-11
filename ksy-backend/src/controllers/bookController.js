@@ -37,7 +37,7 @@ exports.createBook = async (req, res) => {
 
     form.parse(req, async (error, fields, files) => {
       const file = Object.keys(files).length > 0 ? files.file[0] : null;
-      const { title, author, description, createdBy, pages, totalPages } =
+      const { title, author, description, createdBy, pages } =
         normalizeFields(fields);
       if (!title) {
         return res.status(400).json({
@@ -56,7 +56,6 @@ exports.createBook = async (req, res) => {
             author,
             description,
             coverUrl,
-            totalPages: parseInt(totalPages),
             createdBy,
           },
         ],
@@ -99,15 +98,8 @@ exports.updateBook = async (req, res) => {
     form.parse(req, async (error, fields, files) => {
       const bookId = req.params.id;
       const file = Object.keys(files).length > 0 ? files.file[0] : null;
-      const {
-        title,
-        author,
-        description,
-        coverUrl,
-        updatedBy,
-        pages,
-        totalPages,
-      } = normalizeFields(fields);
+      const { title, author, description, coverUrl, updatedBy, pages } =
+        normalizeFields(fields);
       if (!title) {
         return res.status(400).json({
           message: "Judul wajib diisi",
@@ -129,7 +121,6 @@ exports.updateBook = async (req, res) => {
           author,
           description,
           coverUrl: newCoverUrl,
-          totalPages: parseInt(totalPages),
           updatedBy,
         },
         { session }
