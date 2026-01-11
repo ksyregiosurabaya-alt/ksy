@@ -5,9 +5,14 @@ import { Link } from "react-router-dom";
 interface ActionFormProps {
   backPath: string;
   loading: boolean;
+  isEditable?: boolean;
 }
 
-export const ActionForm = ({ backPath, loading }: ActionFormProps) => (
+export const ActionForm = ({
+  backPath,
+  loading,
+  isEditable = true,
+}: ActionFormProps) => (
   <Box className="flex justify-end gap-4 mt-4">
     <Button
       component={Link}
@@ -19,15 +24,17 @@ export const ActionForm = ({ backPath, loading }: ActionFormProps) => (
     >
       Kembali
     </Button>
-    <Button
-      color="success"
-      variant="contained"
-      type="submit"
-      loading={loading}
-      disabled={loading}
-      startIcon={<Save />}
-    >
-      Simpan
-    </Button>
+    {isEditable && (
+      <Button
+        color="success"
+        variant="contained"
+        type="submit"
+        loading={loading}
+        disabled={loading}
+        startIcon={<Save />}
+      >
+        Simpan
+      </Button>
+    )}
   </Box>
 );

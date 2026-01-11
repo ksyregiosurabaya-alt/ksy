@@ -11,33 +11,39 @@ interface ActionRowProps {
 
 export const ActionRow = ({ onEdit, onView, onDelete }: ActionRowProps) => (
   <>
-    <Button
-      size="small"
-      variant="contained"
-      color="secondary"
-      onClick={onEdit}
-      sx={{ mr: 1 }}
-      startIcon={<EditIcon fontSize="small" />}
-    >
-      Ubah
-    </Button>
-    <Button
-      size="small"
-      variant="contained"
-      onClick={onView}
-      sx={{ mr: 1, bgcolor: "info.dark" }}
-      startIcon={<ViewIcon fontSize="small" />}
-    >
-      Lihat
-    </Button>
-    <Button
-      size="small"
-      variant="contained"
-      color="error"
-      onClick={onDelete}
-      startIcon={<DeleteIcon fontSize="small" />}
-    >
-      Hapus
-    </Button>
+    {onEdit && (
+      <Button
+        size="small"
+        variant="contained"
+        color="secondary"
+        onClick={onEdit}
+        sx={{ mr: 1 }}
+        startIcon={<EditIcon fontSize="small" />}
+      >
+        Ubah
+      </Button>
+    )}
+    {onView && (
+      <Button
+        size="small"
+        variant="contained"
+        onClick={onView}
+        sx={{ mr: 1, bgcolor: "info.dark" }}
+        startIcon={<ViewIcon fontSize="small" />}
+      >
+        Lihat
+      </Button>
+    )}
+    {onDelete && (
+      <Button
+        size="small"
+        variant="contained"
+        color="error"
+        onClick={onDelete}
+        startIcon={<DeleteIcon fontSize="small" />}
+      >
+        Hapus
+      </Button>
+    )}
   </>
 );

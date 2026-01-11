@@ -13,6 +13,7 @@ import ViewMember from "./pages/Member/view";
 import Book from "./pages/Book";
 import AddBook from "./pages/Book/add";
 import EditBook from "./pages/Book/edit";
+import ViewBook from "./pages/Book/view";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -112,6 +113,14 @@ function App() {
         element={
           <PrivateRoute>
             <EditBook />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/book/view/:id`}
+        element={
+          <PrivateRoute>
+            <ViewBook />
           </PrivateRoute>
         }
       />
