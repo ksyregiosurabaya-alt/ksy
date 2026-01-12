@@ -16,6 +16,7 @@ import EditBook from "./pages/Book/edit";
 import ViewBook from "./pages/Book/view";
 import Banner from "./pages/Banner";
 import AddBanner from "./pages/Banner/add";
+import EditBanner from "./pages/Banner/edit";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -139,6 +140,14 @@ function App() {
         element={
           <PrivateRoute>
             <AddBanner />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/banner/edit/:id`}
+        element={
+          <PrivateRoute>
+            <EditBanner />
           </PrivateRoute>
         }
       />

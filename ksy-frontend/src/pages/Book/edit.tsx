@@ -113,11 +113,11 @@ export default function EditBook() {
 
   const fetchBookData = async (id: string) => {
     try {
-      const books = await api.get(`/book/${id}`);
+      const book = await api.get(`/book/${id}`);
       const bookPages = await api.get(`/book/pages/${id}`);
 
-      setBookForm(books.data);
-      setPreview(books.data.coverUrl);
+      setBookForm(book.data);
+      setPreview(book.data.coverUrl);
       setBookPage(bookPages.data);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
@@ -149,7 +149,7 @@ export default function EditBook() {
 
       navigate(`${internalPath}/book`, {
         state: {
-          successMessage: "Berhasil mengubah data buku",
+          successMessage: "Berhasil memperbaharui data buku",
         },
       });
     } catch (error) {
@@ -257,7 +257,7 @@ export default function EditBook() {
             : bookPage
         )
       );
-      showSnackbar("Berhasil mengubah isi buku", "success");
+      showSnackbar("Berhasil memperbaharui isi buku", "success");
     }
     handleCloseModal();
   };

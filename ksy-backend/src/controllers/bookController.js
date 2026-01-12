@@ -211,7 +211,7 @@ exports.publishBook = async (req, res) => {
     });
 
     res.status(200).json({
-      message: "Berhasil mengubah status publikasi buku",
+      message: "Berhasil memperbaharui status publikasi buku",
       book,
     });
   } catch (error) {

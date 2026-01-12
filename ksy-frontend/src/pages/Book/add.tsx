@@ -234,7 +234,7 @@ export default function AddBook() {
             : bookPage
         )
       );
-      showSnackbar("Berhasil mengubah isi buku", "success");
+      showSnackbar("Berhasil memperbaharui isi buku", "success");
     }
     handleCloseModal();
   };

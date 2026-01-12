@@ -7,6 +7,7 @@ const formidable = require("formidable").IncomingForm;
 exports.createBanner = async (req, res) => {
   const session = await mongoose.startSession();
   session.startTransaction();
+
   try {
     const form = new formidable();
 
@@ -65,10 +66,10 @@ exports.createBanner = async (req, res) => {
 };
 
 exports.getBanners = async (req, res) => {
-  const users = await Banner.find({ status: true })
+  const banners = await Banner.find({ status: true })
     .populate("createdBy", "name")
     .populate("updatedBy", "name");
-  res.json(users);
+  res.json(banners);
 };
 
 exports.getBannerById = async (req, res) => {
@@ -82,10 +83,14 @@ exports.getTotalBanner = async (req, res) => {
 };
 
 exports.updateBanner = async (req, res) => {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+
   try {
     const form = new formidable();
 
     form.parse(req, async (error, fields, files) => {
+      const bannerId = req.params.id;
       const file = Object.keys(files).length > 0 ? files.file[0] : null;
       const { title, imageUrl, order, updatedBy } = normalizeFields(fields);
 
@@ -95,7 +100,8 @@ exports.updateBanner = async (req, res) => {
         });
       }
 
-      let newData = { title, order, updatedBy };
+      let newData = { title, order, imageUrl, updatedBy };
+      let banner;
       if (file) {
         newData = {
           ...newData,
@@ -103,16 +109,53 @@ exports.updateBanner = async (req, res) => {
         };
       }
 
-      const banner = await Banner.findByIdAndUpdate(req.params.id, newData, {
-        new: true,
-      });
+      const existingBanner = await Banner.findOne(
+        {
+          _id: bannerId,
+          status: true,
+        },
+        null,
+        { session }
+      );
+      const existingOrder = existingBanner.order;
 
+      if (existingOrder !== order) {
+        await Banner.updateOne({ _id: bannerId }, { order: null }, { session });
+
+        const targetBanner = await Banner.findOne(
+          { order, status: true },
+          null,
+          { session }
+        );
+
+        if (targetBanner) {
+          await Banner.updateOne(
+            { _id: targetBanner._id },
+            { order: existingOrder, updatedBy },
+            { session }
+          );
+        }
+
+        newData = { ...newData, order };
+        banner = await Banner.updateOne({ _id: bannerId }, newData, {
+          session,
+        });
+      } else {
+        banner = await Banner.findByIdAndUpdate(bannerId, newData, {
+          session,
+        });
+      }
+
+      await session.commitTransaction();
+      session.endSession();
       res.status(200).json({
         message: "Berhasil memperbarui data banner",
-        user: banner,
+        banner,
       });
     });
   } catch (error) {
+    await session.abortTransaction();
+    session.endSession();
     if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Urutan banner sudah digunakan" });
     } else {
@@ -131,7 +174,7 @@ exports.publishBanner = async (req, res) => {
     });
 
     res.status(200).json({
-      message: "Berhasil mengubah status publikasi banner",
+      message: "Berhasil memperbaharui status publikasi banner",
       banner,
     });
   } catch (error) {
