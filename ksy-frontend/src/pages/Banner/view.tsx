@@ -68,15 +68,7 @@ export default function EditBanner() {
         component="form"
         autoComplete="off"
       >
-        <TextField
-          label="Judul"
-          required
-          disabled
-          value={bannerForm.title}
-          onChange={(event) =>
-            setBannerForm({ ...bannerForm, title: event.target.value })
-          }
-        />
+        <TextField label="Judul" required disabled value={bannerForm.title} />
         <Typography fontWeight="bold">Gambar *</Typography>
         <Box className="w-100 md:w-[30%]">
           {preview && (
@@ -92,12 +84,6 @@ export default function EditBanner() {
             value={bannerForm.order}
             required
             disabled
-            onChange={(event) =>
-              setBannerForm({
-                ...bannerForm,
-                order: parseInt(event.target.value as any),
-              })
-            }
           >
             {Array.from({ length: totalBanner }, (_, index) => index + 1).map(
               (number) => (

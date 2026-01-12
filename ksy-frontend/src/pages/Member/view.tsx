@@ -45,13 +45,13 @@ export default function ViewMember() {
         component="form"
         autoComplete="off"
       >
-        <TextField label="Nama" value={memberForm.name} disabled={true} />
-        <TextField label="Email" value={memberForm.email} disabled={true} />
+        <TextField label="Nama" value={memberForm.name} disabled />
+        <TextField label="Email" value={memberForm.email} disabled />
         <TextField
           label="Password"
           type="password"
           value={memberForm.password}
-          disabled={true}
+          disabled
         />
         <ActionForm
           backPath={`${internalPath}/member`}

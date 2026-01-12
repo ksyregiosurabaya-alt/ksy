@@ -45,13 +45,13 @@ export default function ViewUser() {
         component="form"
         autoComplete="off"
       >
-        <TextField label="Nama" value={userForm.name} disabled={true} />
-        <TextField label="Username" value={userForm.username} disabled={true} />
+        <TextField label="Nama" value={userForm.name} disabled />
+        <TextField label="Username" value={userForm.username} disabled />
         <TextField
           label="Password"
           type="password"
           value={userForm.password}
-          disabled={true}
+          disabled
         />
         <ActionForm
           backPath={`${internalPath}/user`}

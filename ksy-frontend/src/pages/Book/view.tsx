@@ -141,12 +141,6 @@ export default function AddBook() {
             type="number"
             disabled={loading || !bookPageConfig.editable}
             value={bookPageForm.pageNumber}
-            onChange={(event) =>
-              setBookPageForm({
-                ...bookPageForm,
-                pageNumber: parseInt(event.target.value),
-              })
-            }
           />
           <RichTextEditor
             ref={richTextEditorRef}
@@ -205,31 +199,9 @@ export default function AddBook() {
         component="form"
         autoComplete="off"
       >
-        <TextField
-          label="Judul"
-          required
-          value={bookForm.title}
-          disabled={true}
-          onChange={(event) =>
-            setBookForm({ ...bookForm, title: event.target.value })
-          }
-        />
-        <TextField
-          label="Penulis"
-          value={bookForm.author}
-          disabled={true}
-          onChange={(event) =>
-            setBookForm({ ...bookForm, author: event.target.value })
-          }
-        />
-        <TextField
-          label="Deskripsi"
-          value={bookForm.description}
-          disabled={true}
-          onChange={(event) =>
-            setBookForm({ ...bookForm, description: event.target.value })
-          }
-        />
+        <TextField label="Judul" required value={bookForm.title} disabled />
+        <TextField label="Penulis" value={bookForm.author} disabled />
+        <TextField label="Deskripsi" value={bookForm.description} disabled />
         <Typography fontWeight="bold">Cover Buku</Typography>
         <Box className="w-100 md:w-[30%]">
           {preview && (
