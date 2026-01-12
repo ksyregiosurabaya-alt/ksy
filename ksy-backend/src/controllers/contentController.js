@@ -76,7 +76,7 @@ exports.updateContent = async (req, res) => {
     form.parse(req, async (error, fields, files) => {
       const contentId = req.params.id;
       const file = Object.keys(files).length > 0 ? files.file[0] : null;
-      const { type, title, author, content, updatedBy } =
+      const { type, title, author, coverUrl, content, updatedBy } =
         normalizeFields(fields);
 
       if (!type || !title || !content) {
@@ -109,7 +109,7 @@ exports.updateContent = async (req, res) => {
       session.endSession();
       res.status(200).json({
         message: "Berhasil memperbarui data konten",
-        content,
+        content: newContent,
       });
     });
   } catch (error) {
