@@ -18,6 +18,7 @@ import Banner from "./pages/Banner";
 import AddBanner from "./pages/Banner/add";
 import EditBanner from "./pages/Banner/edit";
 import ViewBanner from "./pages/Banner/view";
+import Content from "./pages/Content";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -157,6 +158,14 @@ function App() {
         element={
           <PrivateRoute>
             <ViewBanner />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/content`}
+        element={
+          <PrivateRoute>
+            <Content />
           </PrivateRoute>
         }
       />

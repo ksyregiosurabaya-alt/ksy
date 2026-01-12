@@ -8,7 +8,7 @@ module.exports = async () => {
     title: "Artikel Perdana KSY",
     author: "Admin",
     content: "<p>Ini adalah artikel pertama di KSY.</p>",
-    coverUrl: "https://placehold.co/600x400",
+    coverUrl: "https://placehold.co/1200x400",
     isPublished: true,
     status: true,
     createdBy: null,

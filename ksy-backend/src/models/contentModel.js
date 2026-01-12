@@ -19,6 +19,4 @@ const ContentSchema = new Schema(
   { timestamps: true }
 );
 
-ContentSchema.index({ type: 1, isPublished: 1 });
-
 module.exports = model("Content", ContentSchema);

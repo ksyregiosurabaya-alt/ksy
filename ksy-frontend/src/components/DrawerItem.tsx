@@ -18,6 +18,7 @@ import {
   Group,
   Book,
   ViewCarousel,
+  Newspaper,
 } from "@mui/icons-material";
 import Logout from "@mui/icons-material/Logout";
 import { useState } from "react";
@@ -67,6 +68,12 @@ const menuItems: MenuProps[] = [
     icon: <Book />,
     hasChild: false,
     path: `${internalPath}/book`,
+  },
+  {
+    text: "Konten",
+    icon: <Newspaper />,
+    hasChild: false,
+    path: `${internalPath}/content`,
   },
 ];
 
