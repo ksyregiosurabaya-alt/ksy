@@ -1,15 +1,15 @@
-import { Box, Button, TextField } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useState } from "react";
-import { ArrowBackIosNew, Save } from "@mui/icons-material";
 import api from "../../utils/api";
 import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
 import type { UserFormProps } from "../../interfaces/user";
 import { useLoading } from "../../context/Loading";
+import { ActionForm } from "../../components/ActionForm";
 
 export default function AddUser() {
   const navigate = useNavigate();
@@ -73,28 +73,7 @@ export default function AddUser() {
             setUserForm({ ...userForm, password: event.target.value })
           }
         />
-        <Box className="flex justify-end gap-4 mt-4">
-          <Button
-            component={Link}
-            to={`${internalPath}/user`}
-            variant="contained"
-            startIcon={<ArrowBackIosNew />}
-            sx={{ bgcolor: "info.dark" }}
-            disabled={loading}
-          >
-            Kembali
-          </Button>
-          <Button
-            color="success"
-            variant="contained"
-            type="submit"
-            loading={loading}
-            disabled={loading}
-            startIcon={<Save />}
-          >
-            Simpan
-          </Button>
-        </Box>
+        <ActionForm backPath={`${internalPath}/user`} loading={loading} />
       </Box>
     </Layout>
   );

@@ -1,8 +1,7 @@
-import { Box, Button, TextField } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { ArrowBackIosNew, Save } from "@mui/icons-material";
+import { useNavigate, useParams } from "react-router-dom";
 import { internalPath } from "../../utils/constants";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
@@ -10,6 +9,7 @@ import type { AxiosError } from "axios";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { MemberFormProps } from "../../interfaces/member";
+import { ActionForm } from "../../components/ActionForm";
 
 export default function EditMember() {
   const navigate = useNavigate();
@@ -123,32 +123,7 @@ export default function EditMember() {
             })
           }
         />
-        <Box className="flex justify-end gap-4 mt-4">
-          <Button
-            component={Link}
-            to={`${internalPath}/member`}
-            variant="contained"
-            startIcon={<ArrowBackIosNew />}
-            sx={{ bgcolor: "info.dark" }}
-            disabled={loading}
-          >
-            Kembali
-          </Button>
-          <Button
-            color="success"
-            variant="contained"
-            type="submit"
-            loading={loading}
-            disabled={
-              (memberForm.password && !memberForm.confirmPassword) ||
-              isPasswordMismatch ||
-              loading
-            }
-            startIcon={<Save />}
-          >
-            Simpan
-          </Button>
-        </Box>
+        <ActionForm backPath={`${internalPath}/member`} loading={loading} />
       </Box>
     </Layout>
   );

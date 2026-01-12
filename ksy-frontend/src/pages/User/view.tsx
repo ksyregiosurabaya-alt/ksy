@@ -1,15 +1,15 @@
-import { Box, Button, TextField } from "@mui/material";
+import { Box, TextField } from "@mui/material";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useState } from "react";
-import { ArrowBackIosNew } from "@mui/icons-material";
 import api from "../../utils/api";
 import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
 import type { UserFormProps } from "../../interfaces/user";
 import { useLoading } from "../../context/Loading";
+import { ActionForm } from "../../components/ActionForm";
 
 export default function ViewUser() {
   const { loading } = useLoading();
@@ -53,18 +53,11 @@ export default function ViewUser() {
           value={userForm.password}
           disabled={true}
         />
-        <Box className="flex justify-end gap-4 mt-4">
-          <Button
-            component={Link}
-            to={`${internalPath}/user`}
-            variant="contained"
-            startIcon={<ArrowBackIosNew />}
-            sx={{ bgcolor: "info.dark" }}
-            disabled={loading}
-          >
-            Kembali
-          </Button>
-        </Box>
+        <ActionForm
+          backPath={`${internalPath}/user`}
+          loading={loading}
+          isEditable={false}
+        />
       </Box>
     </Layout>
   );
