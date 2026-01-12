@@ -21,6 +21,7 @@ import ViewBanner from "./pages/Banner/view";
 import Content from "./pages/Content";
 import AddContent from "./pages/Content/add";
 import EditContent from "./pages/Content/edit";
+import ViewContent from "./pages/Content/view";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -184,6 +185,14 @@ function App() {
         element={
           <PrivateRoute>
             <EditContent />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/content/view/:id`}
+        element={
+          <PrivateRoute>
+            <ViewContent />
           </PrivateRoute>
         }
       />
