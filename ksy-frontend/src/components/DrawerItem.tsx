@@ -19,6 +19,7 @@ import {
   Book,
   ViewCarousel,
   Newspaper,
+  Description,
 } from "@mui/icons-material";
 import Logout from "@mui/icons-material/Logout";
 import { useState } from "react";
@@ -74,6 +75,12 @@ const menuItems: MenuProps[] = [
     icon: <Newspaper />,
     hasChild: false,
     path: `${internalPath}/content`,
+  },
+  {
+    text: "Halaman Statis",
+    icon: <Description />,
+    hasChild: false,
+    path: `${internalPath}/static-page`,
   },
 ];
 

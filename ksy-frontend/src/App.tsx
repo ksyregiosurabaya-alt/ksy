@@ -22,6 +22,7 @@ import Content from "./pages/Content";
 import AddContent from "./pages/Content/add";
 import EditContent from "./pages/Content/edit";
 import ViewContent from "./pages/Content/view";
+import StaticPage from "./pages/StaticPage";
 import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
@@ -193,6 +194,14 @@ function App() {
         element={
           <PrivateRoute>
             <ViewContent />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path={`${internalPath}/static-page`}
+        element={
+          <PrivateRoute>
+            <StaticPage />
           </PrivateRoute>
         }
       />

@@ -30,6 +30,6 @@ app.use("/api/banner", auth, bannerRoutes);
 app.use("/api/book", auth, bookRoutes);
 app.use("/api/upload", auth, uploadRoutes);
 app.use("/api/content", auth, contentRoutes);
-// app.use("/api/page", auth, staticPageRoutes);
+app.use("/api/static-page", auth, staticPageRoutes);
 
 module.exports = app;
