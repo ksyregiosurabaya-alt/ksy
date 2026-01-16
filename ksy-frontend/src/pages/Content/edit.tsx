@@ -19,15 +19,9 @@ import { useLoading } from "../../context/Loading";
 import { InputFileUpload } from "../../components/InputFileUpload";
 import { ActionForm } from "../../components/ActionForm";
 import type { ContentFormProps } from "../../interfaces/content";
-import {
-  LinkBubbleMenu,
-  RichTextEditor,
-  TableBubbleMenu,
-  type RichTextEditorRef,
-} from "mui-tiptap";
-import EditorMenuControls from "../../components/EditorMenuControls";
-import { extensions } from "../../utils/extensions";
+import { type RichTextEditorRef } from "mui-tiptap";
 import { contentTypes } from "../../constants/content";
+import { TextEditor } from "../../components/TextEditor";
 
 export default function EditContent() {
   const navigate = useNavigate();
@@ -177,57 +171,11 @@ export default function EditContent() {
             handleCancelUpload={handleCancelUpload}
           />
         </Box>
-        <Typography fontWeight="bold">Isi Konten *</Typography>
-        <RichTextEditor
+        <TextEditor
+          title="Isi Konten *"
           ref={richTextEditorRef}
-          key={contentForm.content}
           content={contentForm.content}
-          extensions={extensions as any}
-          editorProps={{
-            attributes: {
-              style: `
-                height: 300px;
-                overflow-y: auto;
-              `,
-            },
-          }}
-          sx={{
-            "& .MuiTiptap-MenuBar-root": {
-              backgroundColor: "info.light",
-            },
-            "& .ProseMirror ol": {
-              paddingLeft: "1.5rem",
-              listStyleType: "decimal",
-            },
-            "& .ProseMirror ul": {
-              paddingLeft: "1.5rem",
-              listStyleType: "disc",
-            },
-            "& .ProseMirror li": {
-              marginBottom: "0.25rem",
-            },
-          }}
-          renderControls={() => <EditorMenuControls />}
-        >
-          {() => (
-            <>
-              <LinkBubbleMenu
-                sx={{
-                  "& .MuiTiptap-LinkBubbleMenu-paper": {
-                    backgroundColor: "white",
-                  },
-                }}
-              />
-              <TableBubbleMenu
-                sx={{
-                  "& .MuiTiptap-TableBubbleMenu-paper": {
-                    backgroundColor: "white",
-                  },
-                }}
-              />
-            </>
-          )}
-        </RichTextEditor>
+        />
         <ActionForm backPath={`${internalPath}/content`} loading={loading} />
       </Box>
     </Layout>

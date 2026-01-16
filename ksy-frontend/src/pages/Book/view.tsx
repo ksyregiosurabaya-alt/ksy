@@ -12,16 +12,10 @@ import api from "../../utils/api";
 import { internalPath } from "../../utils/constants";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { ActionRow } from "../../components/ActionRow";
-import {
-  LinkBubbleMenu,
-  RichTextEditor,
-  TableBubbleMenu,
-  type RichTextEditorRef,
-} from "mui-tiptap";
-import EditorMenuControls from "../../components/EditorMenuControls";
+import { type RichTextEditorRef } from "mui-tiptap";
 import { ActionForm } from "../../components/ActionForm";
-import { extensions } from "../../utils/extensions";
 import { CustomModal } from "../../components/CustomModal";
+import { TextEditor } from "../../components/TextEditor";
 
 const bookPageFormDefault = {
   _id: "",
@@ -142,56 +136,12 @@ export default function AddBook() {
             disabled={loading || !bookPageConfig.editable}
             value={bookPageForm.pageNumber}
           />
-          <RichTextEditor
+          <TextEditor
+            title="Isi Buku"
             ref={richTextEditorRef}
             editable={bookPageConfig.editable}
             content={bookPageForm.content}
-            extensions={extensions as any}
-            editorProps={{
-              attributes: {
-                style: `
-                height: 300px;
-                overflow-y: auto;
-              `,
-              },
-            }}
-            sx={{
-              "& .MuiTiptap-MenuBar-root": {
-                backgroundColor: "info.light",
-              },
-              "& .ProseMirror ol": {
-                paddingLeft: "1.5rem",
-                listStyleType: "decimal",
-              },
-              "& .ProseMirror ul": {
-                paddingLeft: "1.5rem",
-                listStyleType: "disc",
-              },
-              "& .ProseMirror li": {
-                marginBottom: "0.25rem",
-              },
-            }}
-            renderControls={() => <EditorMenuControls />}
-          >
-            {() => (
-              <>
-                <LinkBubbleMenu
-                  sx={{
-                    "& .MuiTiptap-LinkBubbleMenu-paper": {
-                      backgroundColor: "white",
-                    },
-                  }}
-                />
-                <TableBubbleMenu
-                  sx={{
-                    "& .MuiTiptap-TableBubbleMenu-paper": {
-                      backgroundColor: "white",
-                    },
-                  }}
-                />
-              </>
-            )}
-          </RichTextEditor>
+          />
         </Box>
       </CustomModal>
       <Box

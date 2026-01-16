@@ -10,12 +10,13 @@ import EditorMenuControls from "./EditorMenuControls";
 import { forwardRef, useEffect } from "react";
 
 interface TextEditorProps {
-  content: any;
+  content?: any;
   title: string;
+  editable?: boolean;
 }
 
 export const TextEditor = forwardRef<RichTextEditorRef, TextEditorProps>(
-  ({ title, content }, ref) => {
+  ({ title, content, editable }, ref) => {
     useEffect(() => {
       if (content && ref && "current" in ref && ref.current?.editor) {
         ref.current.editor.commands.setContent(content);
@@ -28,6 +29,7 @@ export const TextEditor = forwardRef<RichTextEditorRef, TextEditorProps>(
         <RichTextEditor
           ref={ref}
           content={content}
+          editable={editable}
           extensions={extensions as any}
           editorProps={{
             attributes: {
