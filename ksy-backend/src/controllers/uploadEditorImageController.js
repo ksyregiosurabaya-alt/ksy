@@ -1,37 +1,34 @@
 require("dotenv").config();
 const sharp = require("sharp");
 const supabase = require("../config/supabase");
-const formidable = require("formidable").IncomingForm;
+const parseForm = require("../utils/parseForm");
+const translateError = require("../utils/errorTranslator");
 
 exports.uploadEditorImage = async (req, res) => {
   try {
-    const form = new formidable({ multiples: false });
+    const { files } = await parseForm(req);
 
-    form.parse(req, async (err, fields, files) => {
-      if (err) return res.status(400).json({ message: err.message });
+    const file = files.image[0];
+    if (!file) return res.status(400).json({ message: "No image" });
 
-      const file = files.image[0];
-      if (!file) return res.status(400).json({ message: "No image" });
+    const fileName = `editor/${crypto.randomUUID()}.webp`;
+    const bucketName = process.env.SUPABASE_BUCKET_NAME;
+    const webpBuffer = await sharp(file.filepath)
+      .webp({ quality: 80 })
+      .toBuffer();
 
-      const fileName = `editor/${crypto.randomUUID()}.webp`;
-      const bucketName = process.env.SUPABASE_BUCKET_NAME;
-      const webpBuffer = await sharp(file.filepath)
-        .webp({ quality: 80 })
-        .toBuffer();
+    const { error } = await supabase.storage
+      .from(bucketName)
+      .upload(fileName, webpBuffer, {
+        contentType: "image/webp",
+      });
 
-      const { error } = await supabase.storage
-        .from(bucketName)
-        .upload(fileName, webpBuffer, {
-          contentType: "image/webp",
-        });
+    if (error) return res.status(500).json({ message: translateError(error) });
 
-      if (error) return res.status(500).json({ message: error.message });
+    const { data } = supabase.storage.from(bucketName).getPublicUrl(fileName);
 
-      const { data } = supabase.storage.from(bucketName).getPublicUrl(fileName);
-
-      res.json({ url: data.publicUrl });
-    });
+    res.json({ url: data.publicUrl });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    res.status(500).json({ message: translateError(error) });
   }
 };

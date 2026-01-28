@@ -24,7 +24,6 @@ exports.createUser = async (req, res) => {
       user,
     });
   } catch (error) {
-    console.log(error);
     if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Username sudah digunakan" });
     } else {

@@ -88,7 +88,7 @@ export default function EditContent() {
 
       navigate(`${internalPath}/content`, {
         state: {
-          successMessage: "Berhasil menambahkan konten baru",
+          successMessage: "Berhasil memperbaharui data konten",
         },
       });
     } catch (error) {
@@ -113,6 +113,7 @@ export default function EditContent() {
   const handleCancelUpload = () => {
     setFile(null);
     setPreview(null);
+    setContentForm({ ...contentForm, coverUrl: "" });
   };
 
   return (

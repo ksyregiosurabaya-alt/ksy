@@ -19,8 +19,12 @@ import {
   MenuSelectTextAlign,
 } from "mui-tiptap";
 import api from "../utils/api";
+import { useSnackbar } from "../context/Snackbar";
+import type { AxiosError } from "axios";
 
 export default function EditorMenuControls() {
+  const { showSnackbar } = useSnackbar();
+
   return (
     <MenuControlsContainer>
       <MenuSelectFontFamily
@@ -72,23 +76,29 @@ export default function EditorMenuControls() {
       <MenuDivider />
       <MenuButtonImageUpload
         onUploadFiles={async (files) => {
-          const results = await Promise.all(
-            files.map(async (file) => {
-              const formData = new FormData();
-              formData.append("image", file);
+          try {
+            const results = await Promise.all(
+              files.map(async (file) => {
+                const formData = new FormData();
+                formData.append("image", file);
 
-              const res = await api.post("/upload/editor-image", formData, {
-                headers: { "Content-Type": "multipart/form-data" },
-              });
+                const res = await api.post("/upload/editor-image", formData, {
+                  headers: { "Content-Type": "multipart/form-data" },
+                });
 
-              return {
-                src: res.data.url,
-                alt: file.name,
-              };
-            })
-          );
+                return {
+                  src: res.data.url,
+                  alt: file.name,
+                };
+              }),
+            );
 
-          return results;
+            return results;
+          } catch (error) {
+            const err = error as AxiosError<{ message: string }>;
+            showSnackbar(err.response?.data.message || err.message, "error");
+            return [];
+          }
         }}
       />
 
