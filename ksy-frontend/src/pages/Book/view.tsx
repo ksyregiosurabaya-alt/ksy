@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import type { AxiosError } from "axios";
 import { Box, TextField, Typography } from "@mui/material";
-import { Cancel } from "@mui/icons-material";
+import Cancel from "@mui/icons-material/Cancel";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useSnackbar } from "../../context/Snackbar";

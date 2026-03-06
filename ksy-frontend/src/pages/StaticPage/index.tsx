@@ -9,7 +9,7 @@ import type { Static } from "../../interfaces/static";
 import type { RichTextEditorRef } from "mui-tiptap";
 import { TextEditor } from "../../components/TextEditor";
 import { Box, Button } from "@mui/material";
-import { Save } from "@mui/icons-material";
+import Save from "@mui/icons-material/Save";
 
 export default function StaticPage() {
   const { loading } = useLoading();

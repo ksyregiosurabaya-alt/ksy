@@ -1,7 +1,13 @@
 import { Routes, Route } from "react-router-dom";
-import PrivateRoute from "./components/PrivateRoute";
-import Login from "./pages/Login";
+import PrivateRouteInternal from "./components/PrivateRouteInternal";
+import {
+  internalLoginPath,
+  internalPath,
+  memberLoginPath,
+} from "./utils/constants";
+import MemberLogin from "./pages/MemberLogin";
 import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
 import User from "./pages/User";
 import AddUser from "./pages/User/add";
 import EditUser from "./pages/User/edit";
@@ -23,7 +29,6 @@ import AddContent from "./pages/Content/add";
 import EditContent from "./pages/Content/edit";
 import ViewContent from "./pages/Content/view";
 import StaticPage from "./pages/StaticPage";
-import { internalLoginPath, internalPath } from "./utils/constants";
 
 function App() {
   return (
@@ -32,179 +37,181 @@ function App() {
       <Route
         path={internalPath}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <Dashboard />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/user`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <User />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/user/add`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <AddUser />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/user/edit/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <EditUser />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/user/view/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <ViewUser />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/member`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <Member />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/member/add`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <AddMember />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/member/edit/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <EditMember />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/member/view/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <ViewMember />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/book`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <Book />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/book/add`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <AddBook />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/book/edit/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <EditBook />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/book/view/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <ViewBook />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/banner`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <Banner />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/banner/add`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <AddBanner />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/banner/edit/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <EditBanner />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/banner/view/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <ViewBanner />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/content`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <Content />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/content/add`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <AddContent />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/content/edit/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <EditContent />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/content/view/:id`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <ViewContent />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
       <Route
         path={`${internalPath}/static-page`}
         element={
-          <PrivateRoute>
+          <PrivateRouteInternal>
             <StaticPage />
-          </PrivateRoute>
+          </PrivateRouteInternal>
         }
       />
+
+      <Route path={memberLoginPath} element={<MemberLogin />} />
     </Routes>
   );
 }

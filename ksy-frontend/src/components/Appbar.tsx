@@ -5,7 +5,7 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { Menu as MenuIcon } from "@mui/icons-material";
+import Menu from "@mui/icons-material/Menu";
 import { drawerWidth } from "../utils/constants";
 
 interface AppbarProps {
@@ -30,7 +30,7 @@ export const Appbar = ({ handleDrawerToggle }: AppbarProps) => (
           onClick={handleDrawerToggle}
           sx={{ mr: 2, display: { sm: "none" } }}
         >
-          <MenuIcon />
+          <Menu />
         </IconButton>
         <Typography className="text-white" fontWeight="bold">
           Komunitas Sahabat Yesus St. Ignatius

@@ -7,14 +7,9 @@ const Loading = () => {
   if (!loading) return null;
 
   return (
-    <Box
-      sx={{ position: "fixed", top: 0, left: 0, width: "100%", zIndex: 2000 }}
-    >
-      <LinearProgress sx={{ zIndex: 1301 }} />
-      <Backdrop
-        sx={(theme) => ({ color: "#fff", zIndex: theme.zIndex.drawer + 1 })}
-        open={true}
-      />
+    <Box className="fixed top-0 left-0 w-full z-2000">
+      <LinearProgress className="z-1301" />
+      <Backdrop className="text-white z-1301" open />
     </Box>
   );
 };

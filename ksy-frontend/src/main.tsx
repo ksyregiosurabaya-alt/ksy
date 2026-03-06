@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { ThemeProvider } from "@mui/material/styles";
+import { StyledEngineProvider, ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
@@ -10,28 +10,33 @@ import "./index.css";
 import { LoadingProvider, useLoading } from "./context/Loading.tsx";
 import { SnackbarProvider } from "./context/Snackbar.tsx";
 import { setupAxiosInterceptors } from "./utils/api.ts";
+import { useEffect } from "react";
 
 const InitAxios = ({ children }: { children: React.ReactNode }) => {
   const { startLoading, stopLoading } = useLoading();
 
-  setupAxiosInterceptors(startLoading, stopLoading);
+  useEffect(() => {
+    setupAxiosInterceptors(startLoading, stopLoading);
+  }, []);
 
   return children;
 };
 
 createRoot(document.getElementById("root")!).render(
-  <LocalizationProvider dateAdapter={AdapterDayjs}>
-    <LoadingProvider>
-      <SnackbarProvider>
-        <InitAxios>
-          <BrowserRouter>
-            <ThemeProvider theme={theme}>
-              <CssBaseline />
-              <App />
-            </ThemeProvider>
-          </BrowserRouter>
-        </InitAxios>
-      </SnackbarProvider>
-    </LoadingProvider>
-  </LocalizationProvider>,
+  <StyledEngineProvider injectFirst>
+    <LocalizationProvider dateAdapter={AdapterDayjs}>
+      <LoadingProvider>
+        <SnackbarProvider>
+          <InitAxios>
+            <BrowserRouter>
+              <ThemeProvider theme={theme}>
+                <CssBaseline />
+                <App />
+              </ThemeProvider>
+            </BrowserRouter>
+          </InitAxios>
+        </SnackbarProvider>
+      </LoadingProvider>
+    </LocalizationProvider>
+  </StyledEngineProvider>,
 );

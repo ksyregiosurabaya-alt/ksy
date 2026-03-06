@@ -1,4 +1,5 @@
-import { ArrowBackIosNew, Save } from "@mui/icons-material";
+import ArrowBackIosNew from "@mui/icons-material/ArrowBackIosNew";
+import Save from "@mui/icons-material/Save";
 import { Box, Button } from "@mui/material";
 import { Link } from "react-router-dom";
 

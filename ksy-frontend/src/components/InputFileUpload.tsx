@@ -2,7 +2,7 @@ import { styled } from "@mui/material/styles";
 import Button from "@mui/material/Button";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { Box } from "@mui/material";
-import { Cancel } from "@mui/icons-material";
+import Cancel from "@mui/icons-material/Cancel";
 
 interface InputFileUploadProps {
   preview: string | null;

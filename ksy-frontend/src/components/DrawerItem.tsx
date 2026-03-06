@@ -10,18 +10,16 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import {
-  Dashboard as DashboardIcon,
-  Person,
-  ExpandLess,
-  ExpandMore,
-  Group,
-  Book,
-  ViewCarousel,
-  Newspaper,
-  Description,
-} from "@mui/icons-material";
+import Dashboard from "@mui/icons-material/Dashboard";
+import Person from "@mui/icons-material/Person";
+import Group from "@mui/icons-material/Group";
+import Book from "@mui/icons-material/Book";
+import ViewCarousel from "@mui/icons-material/ViewCarousel";
+import Newspaper from "@mui/icons-material/Newspaper";
+import Description from "@mui/icons-material/Description";
 import Logout from "@mui/icons-material/Logout";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { drawerWidth, internalPath } from "../utils/constants";
@@ -42,7 +40,7 @@ interface MenuProps extends MenuItemProps {
 const menuItems: MenuProps[] = [
   {
     text: "Dasbor",
-    icon: <DashboardIcon />,
+    icon: <Dashboard />,
     hasChild: false,
     path: internalPath,
   },

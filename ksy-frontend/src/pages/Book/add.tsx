@@ -2,7 +2,8 @@ import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import type { AxiosError } from "axios";
 import { Box, Button, TextField, Typography } from "@mui/material";
-import { Cancel, Save } from "@mui/icons-material";
+import Cancel from "@mui/icons-material/Cancel";
+import Save from "@mui/icons-material/Save";
 import { ContentHeader } from "../../components/ContentHeader";
 import { InputFileUpload } from "../../components/InputFileUpload";
 import { Layout } from "../../components/Layout";
@@ -190,7 +191,7 @@ export default function AddBook() {
   }) =>
     bookPages.some(
       (bookPage) =>
-        bookPage.pageNumber === newPage && bookPage._id !== currentId
+        bookPage.pageNumber === newPage && bookPage._id !== currentId,
     );
 
   const handleSavePage = () => {
@@ -225,8 +226,8 @@ export default function AddBook() {
                 ...bookPageForm,
                 content,
               }
-            : bookPage
-        )
+            : bookPage,
+        ),
       );
       showSnackbar("Berhasil memperbaharui isi buku", "success");
     }
