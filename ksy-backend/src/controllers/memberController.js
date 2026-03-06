@@ -3,9 +3,30 @@ const bcrypt = require("bcrypt");
 
 exports.createMember = async (req, res) => {
   try {
-    const { name, email, password, createdBy } = req.body;
+    const {
+      name,
+      email,
+      password,
+      placeOfBirth,
+      dateOfBirth,
+      address,
+      phoneNumber,
+      joinDate,
+      memberStatus,
+      positions,
+      areas,
+      createdBy,
+    } = req.body;
 
-    if (!name || !email || !password) {
+    if (
+      !name ||
+      !email ||
+      !password ||
+      !joinDate ||
+      !memberStatus ||
+      !positions.length ||
+      !areas.length
+    ) {
       return res.status(400).json({
         message: "Semua kolom wajib diisi",
       });
@@ -16,6 +37,14 @@ exports.createMember = async (req, res) => {
       name,
       email,
       password: hash,
+      placeOfBirth,
+      dateOfBirth,
+      address,
+      phoneNumber,
+      joinDate,
+      memberStatus,
+      positions,
+      areas,
       createdBy,
     });
 
@@ -33,7 +62,7 @@ exports.createMember = async (req, res) => {
 };
 
 exports.getMembers = async (req, res) => {
-  const members = await Member.find()
+  const members = await Member.find({ status: true })
     .populate("createdBy", "name")
     .populate("updatedBy", "name");
   res.json(members);
@@ -46,15 +75,48 @@ exports.getMemberById = async (req, res) => {
 
 exports.updateMember = async (req, res) => {
   try {
-    const { name, email, password, updatedBy } = req.body;
+    const {
+      name,
+      email,
+      password,
+      placeOfBirth,
+      dateOfBirth,
+      address,
+      phoneNumber,
+      joinDate,
+      memberStatus,
+      positions,
+      areas,
+      updatedBy,
+    } = req.body;
 
-    if (!name || !email) {
+    if (
+      !name ||
+      !email ||
+      !joinDate ||
+      !memberStatus ||
+      !positions.length ||
+      !areas.length
+    ) {
       return res.status(400).json({
-        message: "Nama atau email tidak boleh kosong",
+        message:
+          "Nama, email, tanggal bergabung, status anggota, jabatan, dan area tidak boleh kosong",
       });
     }
 
-    let newData = { name, email, updatedBy };
+    let newData = {
+      name,
+      email,
+      placeOfBirth,
+      dateOfBirth,
+      address,
+      phoneNumber,
+      joinDate,
+      memberStatus,
+      positions,
+      areas,
+      updatedBy,
+    };
 
     if (password && password.trim() !== "") {
       newData.password = await bcrypt.hash(password, 10);
@@ -72,7 +134,7 @@ exports.updateMember = async (req, res) => {
     if (error.codeName === "DuplicateKey" || error.code === 11000) {
       res.status(400).json({ message: "Email sudah digunakan" });
     } else {
-      res.status(400).json({ message: err.message });
+      res.status(400).json({ message: error.message });
     }
   }
 };

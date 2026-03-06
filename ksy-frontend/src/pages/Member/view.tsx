@@ -1,4 +1,4 @@
-import { Box, TextField } from "@mui/material";
+import { Box, TextField, Typography } from "@mui/material";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useState } from "react";
@@ -10,6 +10,8 @@ import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { MemberFormProps } from "../../interfaces/member";
 import { ActionForm } from "../../components/ActionForm";
+import dayjs from "dayjs";
+import { PositionForm } from "../../components/PositionForm";
 
 export default function ViewMember() {
   const { loading } = useLoading();
@@ -19,6 +21,14 @@ export default function ViewMember() {
     email: "",
     name: "",
     password: "",
+    placeOfBirth: "",
+    dateOfBirth: "",
+    address: "",
+    phoneNumber: "",
+    joinDate: "",
+    memberStatus: "notInaugurated",
+    positions: [],
+    areas: [],
   });
 
   useEffect(() => {
@@ -53,6 +63,45 @@ export default function ViewMember() {
           value={memberForm.password}
           disabled
         />
+        <TextField
+          label="Tempat Lahir"
+          value={memberForm.placeOfBirth}
+          disabled
+        />
+        <TextField
+          label="Tanggal Lahir"
+          value={dayjs(memberForm.dateOfBirth).format("DD/MM/YYYY")}
+          disabled
+        />
+        <TextField label="Alamat" value={memberForm.address} disabled />
+        <TextField label="No Telepon" value={memberForm.phoneNumber} disabled />
+        <TextField
+          label="Tanggal Bergabung"
+          value={dayjs(memberForm.joinDate).format("DD/MM/YYYY")}
+          disabled
+        />
+        <TextField
+          label="Status Anggota"
+          value={memberForm.memberStatus}
+          disabled
+        />
+        <Box className="flex flex-row flex-nowrap items-center gap-4">
+          <Typography variant="h5" component="h3" fontWeight="bold">
+            Jabatan
+          </Typography>
+          <Typography>
+            Satu anggota bisa memiliki lebih dari satu jabatan di area berbeda
+          </Typography>
+        </Box>
+        {!!memberForm.positions.length &&
+          memberForm.positions.map((position, index) => (
+            <PositionForm
+              key={index}
+              positionValue={position}
+              disabled
+              areaValue={memberForm.areas[index]}
+            />
+          ))}
         <ActionForm
           backPath={`${internalPath}/member`}
           loading={loading}
