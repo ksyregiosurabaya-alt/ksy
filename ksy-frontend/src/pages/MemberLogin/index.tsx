@@ -6,6 +6,8 @@ import api from "../../utils/api";
 import { homePath } from "../../utils/constants";
 import { PasswordField } from "../../components/PasswordField";
 import { Link } from "react-router-dom";
+import { isMemberAuthenticated } from "../../utils/auth";
+import { Logo } from "../../components/Logo";
 
 export default function MemberLogin() {
   const [email, setEmail] = useState("");
@@ -13,15 +15,14 @@ export default function MemberLogin() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const tokenMember = localStorage.getItem("token_member");
 
   useEffect(() => {
-    if (tokenMember) {
+    if (isMemberAuthenticated()) {
       navigate(homePath, { replace: true });
     }
-  }, [tokenMember, navigate]);
+  }, [isMemberAuthenticated(), navigate]);
 
-  if (tokenMember) {
+  if (isMemberAuthenticated()) {
     return null;
   }
 
@@ -35,7 +36,8 @@ export default function MemberLogin() {
         password,
       });
 
-      localStorage.setItem("token_member", result.data.token);
+      localStorage.setItem("tokenMember", result.data.token);
+      localStorage.setItem("memberName", result.data.member.name);
       navigate(homePath);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
@@ -55,13 +57,7 @@ export default function MemberLogin() {
   return (
     <Box component="main" className="min-h-screen bg-white flex flex-col">
       <Box className="h-25 bg-[#D12648] flex justify-center shrink-0">
-        <img
-          src="/logo.png"
-          alt="Logo"
-          width={65}
-          height={65}
-          className="my-4"
-        />
+        <Logo />
       </Box>
 
       <Box className="flex flex-col items-center justify-center flex-1 px-4">
@@ -101,7 +97,6 @@ export default function MemberLogin() {
           loading={loading}
           style={{ borderRadius: "100px" }}
           variant="contained"
-          type="submit"
           size="large"
           component={Link}
           to={homePath}

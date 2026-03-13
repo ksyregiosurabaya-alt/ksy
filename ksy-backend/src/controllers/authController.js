@@ -52,7 +52,7 @@ exports.memberLogin = async (req, res) => {
   if (!match) return res.status(400).json({ msg: "Invalid credentials" });
 
   res.json({
-    user: {
+    member: {
       id: member._id,
       name: member.name,
       email: member.email,

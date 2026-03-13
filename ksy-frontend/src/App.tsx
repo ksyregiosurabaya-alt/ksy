@@ -29,6 +29,7 @@ import AddContent from "./pages/Content/add";
 import EditContent from "./pages/Content/edit";
 import ViewContent from "./pages/Content/view";
 import StaticPage from "./pages/StaticPage";
+import Home from "./pages/Home";
 
 function App() {
   return (
@@ -212,6 +213,7 @@ function App() {
       />
 
       <Route path={memberLoginPath} element={<MemberLogin />} />
+      <Route path={"/"} element={<Home />} />
     </Routes>
   );
 }
