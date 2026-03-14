@@ -4,6 +4,7 @@ import { navigationLinks } from "../constants/navigation";
 import { Logo } from "./Logo";
 import { NavItem } from "./NavItem";
 import { AuthButton } from "./AuthButton";
+import { isMemberAuthenticated } from "../utils/auth";
 
 export const MobileMenu = ({
   open,
@@ -30,10 +31,14 @@ export const MobileMenu = ({
           <CloseIcon className="text-white" />
         </IconButton>
       </Box>
-      <h2 className="text-white px-6 font-bold">
-        SELAMAT DATANG, {localStorage.getItem("memberName")}
-      </h2>
-      <hr className="border-[#C6C6C6] m-6" />
+      {isMemberAuthenticated() && (
+        <>
+          <h2 className="text-white px-6 font-bold">
+            SELAMAT DATANG, {localStorage.getItem("memberName")}
+          </h2>
+          <hr className="border-[#C6C6C6] m-6" />
+        </>
+      )}
       <nav className="flex flex-col gap-6 px-6 text-white font-bold">
         {navigationLinks.map((link) => (
           <NavItem key={link.name} link={link} isMobile />

@@ -1,4 +1,6 @@
+@config "../tailwind.config.ts";
 @import "tailwindcss";
+
 @font-face {
   font-family: "Coiny";
   src: url("/fonts/Coiny-Regular.woff2") format("woff2");
@@ -27,4 +29,25 @@ body {
 #root {
   margin: 0 auto;
   width: 100%;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose img[style*="text-align: center"] {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.prose img[style*="text-align: right"] {
+  display: block;
+  margin-left: auto;
+}
+
+.prose img[style*="text-align: left"] {
+  display: block;
+  margin-left: 0;
 }

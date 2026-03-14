@@ -12,6 +12,7 @@ const bookRoutes = require("./routes/bookRoutes");
 const contentRoutes = require("./routes/contentRoutes");
 const staticPageRoutes = require("./routes/staticPageRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
+const publicStaticPageRoutes = require("./routes/public/staticPageRoutes");
 
 connectDB();
 
@@ -31,5 +32,7 @@ app.use("/api/book", auth, bookRoutes);
 app.use("/api/upload", auth, uploadRoutes);
 app.use("/api/content", auth, contentRoutes);
 app.use("/api/static-page", auth, staticPageRoutes);
+
+app.use("/api/public/static-page", publicStaticPageRoutes);
 
 module.exports = app;

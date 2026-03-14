@@ -5,6 +5,11 @@ exports.getStaticPage = async (req, res) => {
   res.json(staticPages);
 };
 
+exports.getStaticPageByKey = async (req, res) => {
+  const staticPage = await StaticPage.findOne({ key: req.params.key });
+  res.json(staticPage);
+};
+
 exports.updateStaticPage = async (req, res) => {
   try {
     const { content, updatedBy } = req.body;
@@ -20,7 +25,7 @@ exports.updateStaticPage = async (req, res) => {
       {
         content,
         updatedBy,
-      }
+      },
     );
 
     res.status(200).json({
