@@ -37,7 +37,7 @@ export default function PrimaryLayout({
           <MobileMenu open={open} setOpen={setOpen} />
         </Box>
       </Box>
-      <Box className={`${background === "primary" ? "mt-24" : "mt-0"}`}>
+      <Box className={`flex-1 ${background === "primary" ? "mt-24" : "mt-0"}`}>
         {children}
       </Box>
       <Footer />
