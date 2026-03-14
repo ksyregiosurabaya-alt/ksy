@@ -25,7 +25,7 @@ export default function About() {
   return (
     <PrimaryLayout>
       <div
-        className="prose prose-img:inline-block flex flex-col self-center w-full max-w-360 my-8 px-6"
+        className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 my-8 px-6"
         dangerouslySetInnerHTML={{ __html: htmlContent }}
       />
     </PrimaryLayout>
