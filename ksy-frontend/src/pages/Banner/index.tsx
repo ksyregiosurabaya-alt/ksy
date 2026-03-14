@@ -10,8 +10,8 @@ import { ConfirmationDialog } from "../../components/ConfirmationDialog";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { Banner } from "../../interfaces/banner";
+import { internalPath } from "../../constants/navigation";
 
 export default function Banner() {
   const navigate = useNavigate();
@@ -142,7 +142,7 @@ export default function Banner() {
 
   const handleChangePublish = async (
     event: React.ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     try {
       const { checked } = event.target;

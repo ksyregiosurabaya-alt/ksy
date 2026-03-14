@@ -3,12 +3,12 @@ import { Alert, Box, Button, TextField } from "@mui/material";
 import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/api";
-import { homePath } from "../../utils/constants";
 import { PasswordField } from "../../components/PasswordField";
 import { Link } from "react-router-dom";
 import { isMemberAuthenticated } from "../../utils/auth";
 import { Logo } from "../../components/Logo";
 import { Footer } from "../../components/Footer";
+import { homePath } from "../../constants/navigation";
 
 export default function MemberLogin() {
   const [email, setEmail] = useState("");

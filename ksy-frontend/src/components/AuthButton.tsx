@@ -1,7 +1,7 @@
 import Button from "@mui/material/Button";
-import { memberLoginPath } from "../utils/constants";
 import { Link } from "react-router-dom";
 import { isMemberAuthenticated, logoutMember } from "../utils/auth";
+import { memberLoginPath } from "../constants/navigation";
 
 export const AuthButton = () => (
   <Button

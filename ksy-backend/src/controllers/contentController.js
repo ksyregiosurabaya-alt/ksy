@@ -57,6 +57,13 @@ exports.getContents = async (req, res) => {
   res.json(contents);
 };
 
+exports.getNewestContents = async (req, res) => {
+  const contents = await Content.find({ status: true, isPublished: true })
+    .sort({ createdAt: -1 })
+    .limit(3);
+  res.json(contents);
+};
+
 exports.getContentById = async (req, res) => {
   const content = await Content.findOne({ _id: req.params.id, status: true });
   res.json(content);

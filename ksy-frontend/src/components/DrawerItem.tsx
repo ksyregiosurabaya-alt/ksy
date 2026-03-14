@@ -22,9 +22,10 @@ import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { drawerWidth, internalPath } from "../utils/constants";
+import { drawerWidth } from "../utils/constants";
 import { logout } from "../utils/auth";
 import theme from "../theme";
+import { internalPath } from "../constants/navigation";
 
 interface MenuItemProps {
   text: string;

@@ -9,13 +9,13 @@ import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { BookFormProps, BookPageFormProps } from "../../interfaces/book";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import { DataGrid, type GridColDef } from "@mui/x-data-grid";
 import { ActionRow } from "../../components/ActionRow";
 import { type RichTextEditorRef } from "mui-tiptap";
 import { ActionForm } from "../../components/ActionForm";
 import { CustomModal } from "../../components/CustomModal";
 import { TextEditor } from "../../components/TextEditor";
+import { internalPath } from "../../constants/navigation";
 
 const bookPageFormDefault = {
   _id: "",

@@ -4,10 +4,10 @@ module.exports = async () => {
   await Content.deleteMany();
 
   await Content.create({
-    type: "article",
-    title: "Artikel Perdana KSY",
+    type: "reflection",
+    title: "Renungan Perdana KSY",
     author: "Admin",
-    content: "<p>Ini adalah artikel pertama di KSY.</p>",
+    content: "<p>Ini adalah renungan pertama di KSY.</p>",
     coverUrl: "https://placehold.co/1200x400",
     isPublished: true,
     status: true,

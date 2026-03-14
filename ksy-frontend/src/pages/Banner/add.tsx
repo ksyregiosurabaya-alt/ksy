@@ -11,7 +11,6 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
@@ -19,6 +18,7 @@ import { useLoading } from "../../context/Loading";
 import type { BannerFormProps } from "../../interfaces/banner";
 import { InputFileUpload } from "../../components/InputFileUpload";
 import { ActionForm } from "../../components/ActionForm";
+import { internalPath } from "../../constants/navigation";
 
 export default function AddBanner() {
   const navigate = useNavigate();
@@ -147,7 +147,7 @@ export default function AddBanner() {
           >
             {Array.from(
               { length: totalBanner + 1 },
-              (_, index) => index + 1
+              (_, index) => index + 1,
             ).map((number) => (
               <MenuItem key={number} value={number}>
                 {number}

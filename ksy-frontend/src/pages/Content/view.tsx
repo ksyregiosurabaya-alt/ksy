@@ -11,7 +11,6 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useRef, useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useParams } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
@@ -21,6 +20,7 @@ import type { ContentFormProps } from "../../interfaces/content";
 import { type RichTextEditorRef } from "mui-tiptap";
 import { contentTypes } from "../../constants/content";
 import { TextEditor } from "../../components/TextEditor";
+import { internalPath } from "../../constants/navigation";
 
 export default function ViewContent() {
   const { loading } = useLoading();
@@ -28,7 +28,7 @@ export default function ViewContent() {
   const { id } = useParams<{ id: string }>();
   const richTextEditorRef = useRef<RichTextEditorRef>(null);
   const [contentForm, setContentForm] = useState<ContentFormProps>({
-    type: "article",
+    type: "reflection",
     title: "",
     author: "",
     coverUrl: "",

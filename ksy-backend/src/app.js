@@ -13,6 +13,8 @@ const contentRoutes = require("./routes/contentRoutes");
 const staticPageRoutes = require("./routes/staticPageRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const publicStaticPageRoutes = require("./routes/public/staticPageRoutes");
+const publicBannerRoutes = require("./routes/public/bannerRoutes");
+const publicContentRoutes = require("./routes/public/contentRoutes");
 
 connectDB();
 
@@ -34,5 +36,7 @@ app.use("/api/content", auth, contentRoutes);
 app.use("/api/static-page", auth, staticPageRoutes);
 
 app.use("/api/public/static-page", publicStaticPageRoutes);
+app.use("/api/public/banner", publicBannerRoutes);
+app.use("/api/public/content", publicContentRoutes);
 
 module.exports = app;

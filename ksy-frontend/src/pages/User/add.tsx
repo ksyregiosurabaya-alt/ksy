@@ -3,13 +3,13 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
 import type { UserFormProps } from "../../interfaces/user";
 import { useLoading } from "../../context/Loading";
 import { ActionForm } from "../../components/ActionForm";
+import { internalPath } from "../../constants/navigation";
 
 export default function AddUser() {
   const navigate = useNavigate();

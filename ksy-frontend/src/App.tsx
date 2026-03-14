@@ -4,7 +4,7 @@ import {
   internalLoginPath,
   internalPath,
   memberLoginPath,
-} from "./utils/constants";
+} from "./constants/navigation";
 import MemberLogin from "./pages/MemberLogin";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";

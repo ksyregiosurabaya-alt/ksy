@@ -11,7 +11,7 @@ import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { Member } from "../../interfaces/member";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
+import { internalPath } from "../../constants/navigation";
 
 export default function Member() {
   const navigate = useNavigate();

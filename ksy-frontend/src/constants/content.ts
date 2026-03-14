@@ -1,14 +1,20 @@
 export const contentTypes = [
   {
-    value: "article",
-    text: "Artikel",
+    value: "reflection",
+    text: "Renungan",
   },
   {
     value: "news",
     text: "Berita",
   },
   {
-    value: "reflection",
-    text: "Renungan",
+    value: "spiritual_practice",
+    text: "Latihan Rohani",
   },
 ];
+
+export const contentType: any = {
+  reflection: "Renungan",
+  news: "Berita",
+  spiritual_practice: "Latihan Rohani",
+};

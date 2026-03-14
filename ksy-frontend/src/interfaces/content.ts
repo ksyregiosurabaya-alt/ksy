@@ -1,5 +1,5 @@
 export interface ContentFormProps {
-  type: "article" | "news" | "reflection";
+  type: "reflection" | "news" | "spiritual_practice";
   title: string;
   author: string;
   coverUrl: string;
@@ -8,7 +8,7 @@ export interface ContentFormProps {
 
 export interface Content {
   _id: string;
-  type: "article" | "news" | "reflection";
+  type: "reflection" | "news" | "spiritual_practice";
   title: string;
   author: string;
   coverUrl: string;

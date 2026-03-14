@@ -3,6 +3,7 @@ import PrimaryLayout from "../../components/PrimaryLayout";
 import api from "../../utils/api";
 import type { AxiosError } from "axios";
 import { useSnackbar } from "../../context/Snackbar";
+import { StaticPageSkeleton } from "../../components/StaticPageSkeleton";
 
 export default function Contact() {
   const { showSnackbar } = useSnackbar();
@@ -24,10 +25,14 @@ export default function Contact() {
 
   return (
     <PrimaryLayout>
-      <div
-        className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 my-8 px-6"
-        dangerouslySetInnerHTML={{ __html: htmlContent }}
-      />
+      {htmlContent ? (
+        <div
+          className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 my-8 px-6"
+          dangerouslySetInnerHTML={{ __html: htmlContent }}
+        />
+      ) : (
+        <StaticPageSkeleton />
+      )}
     </PrimaryLayout>
   );
 }

@@ -4,7 +4,7 @@ const ContentSchema = new Schema(
   {
     type: {
       type: String,
-      enum: ["article", "news", "reflection"],
+      enum: ["reflection", "news", "spiritual_practice"],
       required: true,
     },
     title: { type: String, required: true, maxlength: 200 },
@@ -16,7 +16,7 @@ const ContentSchema = new Schema(
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
     updatedBy: { type: Schema.Types.ObjectId, ref: "User" },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 module.exports = model("Content", ContentSchema);

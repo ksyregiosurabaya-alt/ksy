@@ -11,13 +11,13 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useParams } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { BannerFormProps } from "../../interfaces/banner";
 import { ActionForm } from "../../components/ActionForm";
+import { internalPath } from "../../constants/navigation";
 
 export default function EditBanner() {
   const { loading } = useLoading();
@@ -90,7 +90,7 @@ export default function EditBanner() {
                 <MenuItem key={number} value={number}>
                   {number}
                 </MenuItem>
-              )
+              ),
             )}
           </Select>
         </FormControl>

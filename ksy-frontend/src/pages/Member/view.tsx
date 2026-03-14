@@ -3,7 +3,6 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useParams } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
@@ -12,6 +11,7 @@ import type { MemberFormProps } from "../../interfaces/member";
 import { ActionForm } from "../../components/ActionForm";
 import dayjs from "dayjs";
 import { PositionForm } from "../../components/PositionForm";
+import { internalPath } from "../../constants/navigation";
 
 export default function ViewMember() {
   const { loading } = useLoading();

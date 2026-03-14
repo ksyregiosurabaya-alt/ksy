@@ -11,7 +11,7 @@ import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import type { Book } from "../../interfaces/book";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
+import { internalPath } from "../../constants/navigation";
 
 export default function Book() {
   const navigate = useNavigate();
@@ -142,7 +142,7 @@ export default function Book() {
 
   const handleChangePublish = async (
     event: React.ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     try {
       const { checked } = event.target;

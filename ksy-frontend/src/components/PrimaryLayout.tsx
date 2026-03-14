@@ -22,9 +22,9 @@ export default function PrimaryLayout({
       className="min-h-screen bg-white flex flex-col w-full"
     >
       <Box
-        className={`h-25 ${background === "primary" ? "bg-[#D12648]" : "bg-[#1D2025]/80"} flex justify-center shrink-0 fixed top-0 w-full`}
+        className={`h-25 ${background === "primary" ? "bg-[#D12648]" : "bg-[#1D2025]/80"} flex justify-center shrink-0 fixed top-0 w-full z-50`}
       >
-        <Box className="flex items-center justify-between w-full max-w-360 mx-10">
+        <Box className="flex items-center justify-between w-full max-w-360 px-10">
           <Logo />
           <NavLink />
           <IconButton
@@ -37,7 +37,9 @@ export default function PrimaryLayout({
           <MobileMenu open={open} setOpen={setOpen} />
         </Box>
       </Box>
-      <Box className="mt-24">{children}</Box>
+      <Box className={`${background === "primary" ? "mt-24" : "mt-0"}`}>
+        {children}
+      </Box>
       <Footer />
     </Box>
   );

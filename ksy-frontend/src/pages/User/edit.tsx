@@ -2,7 +2,6 @@ import { Box, TextField } from "@mui/material";
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useNavigate, useParams } from "react-router-dom";
-import { internalPath } from "../../utils/constants";
 import { useEffect, useState } from "react";
 import type { UserFormProps } from "../../interfaces/user";
 import api from "../../utils/api";
@@ -10,6 +9,7 @@ import type { AxiosError } from "axios";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import { ActionForm } from "../../components/ActionForm";
+import { internalPath } from "../../constants/navigation";
 
 export default function EditUser() {
   const navigate = useNavigate();

@@ -10,14 +10,9 @@ import { ConfirmationDialog } from "../../components/ConfirmationDialog";
 import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { Content } from "../../interfaces/content";
-
-const contentType: any = {
-  article: "Artikel",
-  news: "Berita",
-  reflection: "Renungan",
-};
+import { internalPath } from "../../constants/navigation";
+import { contentType } from "../../constants/content";
 
 export default function Content() {
   const navigate = useNavigate();
@@ -155,7 +150,7 @@ export default function Content() {
 
   const handleChangePublish = async (
     event: React.ChangeEvent<HTMLInputElement>,
-    id: string
+    id: string,
   ) => {
     try {
       const { checked } = event.target;

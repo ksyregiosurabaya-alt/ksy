@@ -11,7 +11,6 @@ import {
 import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useNavigate, useParams } from "react-router-dom";
-import { internalPath } from "../../utils/constants";
 import { useEffect, useState } from "react";
 import api from "../../utils/api";
 import type { AxiosError } from "axios";
@@ -29,6 +28,7 @@ import { DatePicker } from "@mui/x-date-pickers";
 import AddIcon from "@mui/icons-material/Add";
 import { PasswordField } from "../../components/PasswordField";
 import dayjs from "dayjs";
+import { internalPath } from "../../constants/navigation";
 
 export default function EditMember() {
   const navigate = useNavigate();

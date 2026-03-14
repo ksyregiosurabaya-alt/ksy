@@ -3,7 +3,7 @@ import { Alert, Box, Button, TextField, Typography } from "@mui/material";
 import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
+import { internalPath } from "../../constants/navigation";
 
 export default function Login() {
   const [username, setUsername] = useState("");

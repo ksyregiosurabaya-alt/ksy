@@ -67,6 +67,13 @@ exports.getBanners = async (req, res) => {
   res.json(banners);
 };
 
+exports.getPublishedBanner = async (req, res) => {
+  const banners = await Banner.find({ status: true, isPublished: true }).sort({
+    order: 1,
+  });
+  res.json(banners);
+};
+
 exports.getBannerById = async (req, res) => {
   const banner = await Banner.findOne({ _id: req.params.id, status: true });
   res.json(banner);

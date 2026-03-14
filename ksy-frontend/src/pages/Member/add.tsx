@@ -12,7 +12,6 @@ import { ContentHeader } from "../../components/ContentHeader";
 import { Layout } from "../../components/Layout";
 import { useState } from "react";
 import api from "../../utils/api";
-import { internalPath } from "../../utils/constants";
 import type { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "../../context/Snackbar";
@@ -24,6 +23,7 @@ import { memberStatusOptions } from "../../constants/member";
 import { DatePicker } from "@mui/x-date-pickers";
 import { PositionForm } from "../../components/PositionForm";
 import AddIcon from "@mui/icons-material/Add";
+import { internalPath } from "../../constants/navigation";
 
 export default function AddMember() {
   const navigate = useNavigate();

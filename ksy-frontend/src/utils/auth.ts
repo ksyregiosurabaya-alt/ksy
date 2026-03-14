@@ -1,4 +1,4 @@
-import { homePath, internalLoginPath } from "./constants";
+import { homePath, internalLoginPath } from "../constants/navigation";
 
 export const isAuthenticated = () => {
   return !!localStorage.getItem("token");
