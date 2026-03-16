@@ -1,5 +1,5 @@
 export const homePath = "/";
-const bookPath = "/book";
+export const bookPath = "/book";
 export const contentPath = "/content";
 export const aboutPath = "/about";
 const contactPath = "/contact";

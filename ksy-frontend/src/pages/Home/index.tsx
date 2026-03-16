@@ -14,7 +14,7 @@ import { Card } from "../../components/Card";
 
 export default function Home() {
   const { showSnackbar } = useSnackbar();
-  const [banner, setBanner] = useState([]);
+  const [banner, setBanner] = useState<string[]>([]);
   const [newestContent, setNewestContent] = useState<Content[]>([]);
 
   useEffect(() => {

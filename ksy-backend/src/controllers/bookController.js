@@ -13,6 +13,30 @@ exports.getBooks = async (req, res) => {
   res.json(books);
 };
 
+exports.getPublishedBook = async (req, res) => {
+  const { search = "", page = 1, limit = 10 } = req.query;
+  const skip = (page - 1) * limit;
+  const [books, total] = await Promise.all([
+    Book.find({
+      title: { $regex: search, $options: "i" },
+      status: true,
+      isPublished: true,
+    })
+      .skip(skip)
+      .limit(limit),
+    Book.countDocuments({
+      title: { $regex: search, $options: "i" },
+      status: true,
+      isPublished: true,
+    }),
+  ]);
+
+  res.json({
+    books,
+    hasMore: page * limit < total,
+  });
+};
+
 exports.getBookById = async (req, res) => {
   const book = await Book.findOne({
     _id: req.params.id,
