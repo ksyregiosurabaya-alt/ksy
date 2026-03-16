@@ -49,7 +49,7 @@ export default function Home() {
     <PrimaryLayout background="transparent">
       <div className="relative">
         {banner.length > 0 ? <Slider imageUrls={banner} /> : <BannerSkeleton />}
-        <div className="flex flex-col justify-self-center w-full max-w-360 px-10 text-white absolute top-[40%]">
+        <div className="flex flex-col justify-self-center w-full max-w-360 px-6 text-white absolute top-[40%]">
           <h1 className="text-3xl md:text-5xl font-coiny">Selamat Datang !</h1>
           <p className="md:text-2xl max-w-138 leading-relaxed my-4 md:my-8">
             Bergabunglah dengan <b>Komunitas Sahabat Yesus Surabaya</b> dan
@@ -68,7 +68,7 @@ export default function Home() {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col justify-self-center w-full max-w-360 px-10 mb-10">
+      <div className="flex flex-col justify-self-center w-full max-w-360 px-6 mb-10">
         <h2 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
           Sekilas Tentang KSY
         </h2>
@@ -104,7 +104,7 @@ export default function Home() {
         </div>
       </div>
       {newestContent.length > 0 && (
-        <div className="flex flex-col justify-self-center w-full max-w-360 px-10 mb-15">
+        <div className="flex flex-col justify-self-center w-full max-w-360 px-6 mb-15">
           <h2 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
             Terbaru di KSY
           </h2>

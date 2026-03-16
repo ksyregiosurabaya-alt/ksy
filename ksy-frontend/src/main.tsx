@@ -11,6 +11,10 @@ import { LoadingProvider, useLoading } from "./context/Loading.tsx";
 import { SnackbarProvider } from "./context/Snackbar.tsx";
 import { setupAxiosInterceptors } from "./utils/api.ts";
 import { useEffect } from "react";
+import dayjs from "dayjs";
+import "dayjs/locale/id";
+
+dayjs.locale("id");
 
 const InitAxios = ({ children }: { children: React.ReactNode }) => {
   const { startLoading, stopLoading } = useLoading();

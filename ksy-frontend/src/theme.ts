@@ -7,6 +7,7 @@ const theme = createTheme({
     },
     primary: {
       main: "#D12648",
+      light: "#f2f2f2",
     },
     secondary: {
       main: "#F4BD63",

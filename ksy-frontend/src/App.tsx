@@ -33,6 +33,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import BookList from "./pages/BookList";
+import BookDetail from "./pages/BookDetail";
 
 function App() {
   return (
@@ -220,6 +221,7 @@ function App() {
       <Route path={"/about"} element={<About />} />
       <Route path={"/contact"} element={<Contact />} />
       <Route path={"/book"} element={<BookList />} />
+      <Route path={"/book/:id"} element={<BookDetail />} />
     </Routes>
   );
 }

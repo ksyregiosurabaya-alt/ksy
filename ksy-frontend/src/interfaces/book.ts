@@ -14,6 +14,7 @@ export interface Book {
   isPublished: boolean;
   createdBy: string;
   updatedBy: string;
+  updatedAt: string;
 }
 
 export interface BookPageFormProps {

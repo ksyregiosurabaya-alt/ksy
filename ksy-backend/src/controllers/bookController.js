@@ -37,12 +37,38 @@ exports.getPublishedBook = async (req, res) => {
   });
 };
 
+exports.getPublishedBookById = async (req, res) => {
+  const book = await Book.findOne({
+    _id: req.params.id,
+    status: true,
+    isPublished: true,
+  });
+  res.json(book);
+};
+
 exports.getBookById = async (req, res) => {
   const book = await Book.findOne({
     _id: req.params.id,
     status: true,
   });
   res.json(book);
+};
+
+exports.getBookPagesByBookIdAndPage = async (req, res) => {
+  const { id } = req.params;
+  const { page } = req.query;
+  const [bookPage, totalPages] = await Promise.all([
+    BookPage.findOne({
+      bookId: id,
+      pageNumber: page,
+      status: true,
+    }),
+    BookPage.countDocuments({
+      bookId: id,
+      status: true,
+    }),
+  ]);
+  res.json({ bookPage, totalPages });
 };
 
 exports.getBookPagesByBookId = async (req, res) => {

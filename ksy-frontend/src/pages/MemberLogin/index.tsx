@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Alert, Box, Button, TextField } from "@mui/material";
 import { AxiosError } from "axios";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import api from "../../utils/api";
 import { PasswordField } from "../../components/PasswordField";
 import { Link } from "react-router-dom";
@@ -16,14 +16,18 @@ export default function MemberLogin() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const nextPath = location.state?.from || "/";
+  const isAuth = isMemberAuthenticated();
 
   useEffect(() => {
-    if (isMemberAuthenticated()) {
-      navigate(homePath, { replace: true });
+    if (isAuth) {
+      navigate(nextPath, { replace: true });
+      location.state = {};
     }
-  }, [isMemberAuthenticated(), navigate]);
+  }, [isAuth, navigate]);
 
-  if (isMemberAuthenticated()) {
+  if (isAuth) {
     return null;
   }
 
@@ -39,7 +43,6 @@ export default function MemberLogin() {
 
       localStorage.setItem("tokenMember", result.data.token);
       localStorage.setItem("memberName", result.data.member.name);
-      navigate(homePath);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
       if (err.response) {
@@ -61,7 +64,7 @@ export default function MemberLogin() {
         <Logo />
       </Box>
 
-      <Box className="flex flex-col items-center justify-center flex-1 px-4">
+      <Box className="flex flex-col items-center justify-center flex-1 px-6">
         <h1 className="text-3xl font-coiny">Anggota KSY</h1>
         <p>Silahkan masukkan Email dan Kata Sandi Anda</p>
         <Box
