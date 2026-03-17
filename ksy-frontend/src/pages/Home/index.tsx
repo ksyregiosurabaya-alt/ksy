@@ -108,7 +108,7 @@ export default function Home() {
           <h2 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
             Terbaru di KSY
           </h2>
-          <div className="flex gap-6 overflow-x-auto pb-4 -mx-10 px-10 md:grid md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:gap-8 md:overflow-visible md:mx-0 md:px-0 mb-10 justify-items-center">
+          <div className="flex gap-6 overflow-x-auto pb-4 -mx-10 px-10 md:grid md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-8 md:overflow-visible md:mx-0 md:px-0 mb-10 justify-items-center">
             {newestContent.map((content) => (
               <Card
                 key={content.title}

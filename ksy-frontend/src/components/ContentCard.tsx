@@ -14,7 +14,7 @@ export const ContentCard = ({ content }: ContentCardProps) => (
       <img
         src={content.coverUrl}
         alt="Cover Konten"
-        className="w-full h-48 md:h-56 object-cover"
+        className="w-full h-50 md:h-100 object-cover"
       />
 
       <div className="absolute top-4 right-4 bg-white font-bold text-sm px-3 py-1 rounded-full shadow">
