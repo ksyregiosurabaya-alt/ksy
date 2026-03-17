@@ -123,7 +123,7 @@ export const DrawerItem = () => {
           <Box
             className="w-[20%] my-1"
             component="img"
-            src="/logo.png"
+            src="/logo.webp"
             alt="Logo"
           />
           <Typography

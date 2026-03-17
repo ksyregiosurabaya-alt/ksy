@@ -20,30 +20,22 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    fetchBanner();
-    fetchContent();
+    fetchData();
   }, []);
 
-  const fetchBanner = async () => {
+  const fetchData = async () => {
     try {
       setLoading(true);
-      const bannerData = await api.get(`/public/banner`);
+      const [bannerData, contentData] = await Promise.all([
+        api.get(`/public/banner`),
+        api.get(`/public/content/newest`),
+      ]);
+
       const imageUrls = bannerData.data.map(
         (banner: { imageUrl: string }) => banner.imageUrl,
       );
-      setBanner(imageUrls);
-    } catch (error) {
-      const err = error as AxiosError<{ message: string }>;
-      showSnackbar(err.message, "error");
-    } finally {
-      setLoading(false);
-    }
-  };
 
-  const fetchContent = async () => {
-    try {
-      setLoading(true);
-      const contentData = await api.get(`/public/content/newest`);
+      setBanner(imageUrls);
       setNewestContent(contentData.data);
     } catch (error) {
       const err = error as AxiosError<{ message: string }>;
@@ -56,7 +48,13 @@ export default function Home() {
   return (
     <PrimaryLayout background="transparent">
       <div className="relative">
-        {banner.length > 0 ? <Slider imageUrls={banner} /> : <BannerSkeleton />}
+        {banner.length > 0 ? (
+          <Slider imageUrls={banner} />
+        ) : (
+          <div className="h-100 md:h-130">
+            <BannerSkeleton />
+          </div>
+        )}
         <div className="flex flex-col justify-self-center w-full max-w-360 px-6 text-white absolute top-[40%]">
           <h1 className="text-3xl md:text-5xl">Selamat Datang !</h1>
           <p className="md:text-2xl max-w-138 leading-relaxed my-4 md:my-8">
@@ -84,6 +82,7 @@ export default function Home() {
           <img
             src="/summary-ksy.png"
             alt="Sekilas Tentang KSY"
+            loading="lazy"
             className="w-37.5 h-37.5 md:w-75 md:h-75"
           />
           <div className="flex flex-col gap-10">

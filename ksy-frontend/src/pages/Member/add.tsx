@@ -24,6 +24,7 @@ import { DatePicker } from "@mui/x-date-pickers";
 import { PositionForm } from "../../components/PositionForm";
 import AddIcon from "@mui/icons-material/Add";
 import { internalPath } from "../../constants/navigation";
+import { DateProvider } from "../../context/Date";
 
 export default function AddMember() {
   const navigate = useNavigate();
@@ -95,166 +96,168 @@ export default function AddMember() {
   };
 
   return (
-    <Layout>
-      <ContentHeader title="Tambah Anggota" />
-      <Box
-        className="flex flex-col gap-4 mt-4"
-        component="form"
-        autoComplete="off"
-        onSubmit={handleSubmit}
-      >
-        <TextField
-          label="Nama"
-          required
-          disabled={loading}
-          onChange={(event) =>
-            setMemberForm({ ...memberForm, name: event.target.value })
-          }
-        />
-        <TextField
-          label="Email"
-          required
-          type="email"
-          disabled={loading}
-          onChange={(event) =>
-            setMemberForm({ ...memberForm, email: event.target.value })
-          }
-        />
-        <PasswordField
-          disabled={loading}
-          onChange={(event) =>
-            setMemberForm({ ...memberForm, password: event.target.value })
-          }
-        />
-        <TextField
-          label="Tempat Lahir"
-          disabled={loading}
-          onChange={(event) =>
-            setMemberForm({ ...memberForm, placeOfBirth: event.target.value })
-          }
-        />
-        <DatePicker
-          format="DD/MM/YYYY"
-          label="Tanggal Lahir"
-          onChange={(value) =>
-            setMemberForm({
-              ...memberForm,
-              dateOfBirth: value ? value.format("YYYY-MM-DD") : "",
-            })
-          }
-        />
-        <TextField
-          label="Alamat"
-          disabled={loading}
-          onChange={(event) =>
-            setMemberForm({ ...memberForm, address: event.target.value })
-          }
-        />
-        <TextField
-          label="No Telepon"
-          disabled={loading}
-          value={memberForm.phoneNumber || ""}
-          slotProps={{ htmlInput: { maxLength: 13 } }}
-          inputMode="numeric"
-          error={
-            !!memberForm.phoneNumber &&
-            !/^(08|628|\+628)[0-9]{8,11}$/.test(memberForm.phoneNumber)
-          }
-          helperText={
-            memberForm.phoneNumber &&
-            !/^(08|628|\+628)[0-9]{8,11}$/.test(memberForm.phoneNumber)
-              ? "Format nomor telepon tidak valid"
-              : ""
-          }
-          onChange={(event) => {
-            const value = event.target.value;
-
-            if (/^[0-9]*$/.test(value)) {
-              setMemberForm({ ...memberForm, phoneNumber: value });
-            }
-          }}
-        />
-        <DatePicker
-          format="DD/MM/YYYY"
-          label="Tanggal Bergabung"
-          slotProps={{
-            textField: { required: true },
-          }}
-          onChange={(value) =>
-            setMemberForm({
-              ...memberForm,
-              joinDate: value ? value.format("YYYY-MM-DD") : "",
-            })
-          }
-        />
-        <FormControl required>
-          <InputLabel id="demo-simple-select-required-label">
-            Status Anggota
-          </InputLabel>
-          <Select
-            labelId="demo-simple-select-required-label"
-            id="demo-simple-select-required"
-            label="Status Anggota *"
+    <DateProvider>
+      <Layout>
+        <ContentHeader title="Tambah Anggota" />
+        <Box
+          className="flex flex-col gap-4 mt-4"
+          component="form"
+          autoComplete="off"
+          onSubmit={handleSubmit}
+        >
+          <TextField
+            label="Nama"
             required
+            disabled={loading}
             onChange={(event) =>
+              setMemberForm({ ...memberForm, name: event.target.value })
+            }
+          />
+          <TextField
+            label="Email"
+            required
+            type="email"
+            disabled={loading}
+            onChange={(event) =>
+              setMemberForm({ ...memberForm, email: event.target.value })
+            }
+          />
+          <PasswordField
+            disabled={loading}
+            onChange={(event) =>
+              setMemberForm({ ...memberForm, password: event.target.value })
+            }
+          />
+          <TextField
+            label="Tempat Lahir"
+            disabled={loading}
+            onChange={(event) =>
+              setMemberForm({ ...memberForm, placeOfBirth: event.target.value })
+            }
+          />
+          <DatePicker
+            format="DD/MM/YYYY"
+            label="Tanggal Lahir"
+            onChange={(value) =>
               setMemberForm({
                 ...memberForm,
-                memberStatus: event.target.value as MemberStatus,
+                dateOfBirth: value ? value.format("YYYY-MM-DD") : "",
               })
             }
-            value={memberForm.memberStatus}
+          />
+          <TextField
+            label="Alamat"
+            disabled={loading}
+            onChange={(event) =>
+              setMemberForm({ ...memberForm, address: event.target.value })
+            }
+          />
+          <TextField
+            label="No Telepon"
+            disabled={loading}
+            value={memberForm.phoneNumber || ""}
+            slotProps={{ htmlInput: { maxLength: 13 } }}
+            inputMode="numeric"
+            error={
+              !!memberForm.phoneNumber &&
+              !/^(08|628|\+628)[0-9]{8,11}$/.test(memberForm.phoneNumber)
+            }
+            helperText={
+              memberForm.phoneNumber &&
+              !/^(08|628|\+628)[0-9]{8,11}$/.test(memberForm.phoneNumber)
+                ? "Format nomor telepon tidak valid"
+                : ""
+            }
+            onChange={(event) => {
+              const value = event.target.value;
+
+              if (/^[0-9]*$/.test(value)) {
+                setMemberForm({ ...memberForm, phoneNumber: value });
+              }
+            }}
+          />
+          <DatePicker
+            format="DD/MM/YYYY"
+            label="Tanggal Bergabung"
+            slotProps={{
+              textField: { required: true },
+            }}
+            onChange={(value) =>
+              setMemberForm({
+                ...memberForm,
+                joinDate: value ? value.format("YYYY-MM-DD") : "",
+              })
+            }
+          />
+          <FormControl required>
+            <InputLabel id="demo-simple-select-required-label">
+              Status Anggota
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-required-label"
+              id="demo-simple-select-required"
+              label="Status Anggota *"
+              required
+              onChange={(event) =>
+                setMemberForm({
+                  ...memberForm,
+                  memberStatus: event.target.value as MemberStatus,
+                })
+              }
+              value={memberForm.memberStatus}
+            >
+              {memberStatusOptions.map((option) => (
+                <MenuItem key={option.value} value={option.value}>
+                  {option.label}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
+          <Box className="flex flex-row flex-nowrap items-center gap-4">
+            <Typography variant="h5" component="h3" fontWeight="bold">
+              Tambah Jabatan
+            </Typography>
+            <Typography>
+              Satu anggota bisa memiliki lebih dari satu jabatan di area berbeda
+            </Typography>
+          </Box>
+          <PositionForm
+            firstPosition
+            positionValue={memberForm.positions[0]}
+            areaValue={memberForm.areas[0]}
+            onChangePosition={handleChangePosition}
+            onChangeArea={handleChangeArea}
+          />
+          {!!memberForm.positions.length &&
+            memberForm.positions.map((position, index) => {
+              return (
+                index !== 0 && (
+                  <PositionForm
+                    key={index}
+                    currentIndex={index}
+                    positionValue={position}
+                    areaValue={memberForm.areas[index]}
+                    onChangePosition={handleChangePosition}
+                    onChangeArea={handleChangeArea}
+                    onDelete={() => handleDeletePosition(index)}
+                  />
+                )
+              );
+            })}
+          <Button
+            className="w-max"
+            variant="contained"
+            color="success"
+            disabled={isAddDisabled}
+            onClick={handleAddPosition}
+            sx={{ mr: 1 }}
+            startIcon={<AddIcon fontSize="small" />}
           >
-            {memberStatusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-        <Box className="flex flex-row flex-nowrap items-center gap-4">
-          <Typography variant="h5" component="h3" fontWeight="bold">
-            Tambah Jabatan
-          </Typography>
-          <Typography>
-            Satu anggota bisa memiliki lebih dari satu jabatan di area berbeda
-          </Typography>
+            Tambah
+          </Button>
+          <ActionForm backPath={`${internalPath}/member`} loading={loading} />
         </Box>
-        <PositionForm
-          firstPosition
-          positionValue={memberForm.positions[0]}
-          areaValue={memberForm.areas[0]}
-          onChangePosition={handleChangePosition}
-          onChangeArea={handleChangeArea}
-        />
-        {!!memberForm.positions.length &&
-          memberForm.positions.map((position, index) => {
-            return (
-              index !== 0 && (
-                <PositionForm
-                  key={index}
-                  currentIndex={index}
-                  positionValue={position}
-                  areaValue={memberForm.areas[index]}
-                  onChangePosition={handleChangePosition}
-                  onChangeArea={handleChangeArea}
-                  onDelete={() => handleDeletePosition(index)}
-                />
-              )
-            );
-          })}
-        <Button
-          className="w-max"
-          variant="contained"
-          color="success"
-          disabled={isAddDisabled}
-          onClick={handleAddPosition}
-          sx={{ mr: 1 }}
-          startIcon={<AddIcon fontSize="small" />}
-        >
-          Tambah
-        </Button>
-        <ActionForm backPath={`${internalPath}/member`} loading={loading} />
-      </Box>
-    </Layout>
+      </Layout>
+    </DateProvider>
   );
 }
