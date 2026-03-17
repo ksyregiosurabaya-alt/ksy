@@ -34,6 +34,7 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import BookList from "./pages/BookList";
 import BookDetail from "./pages/BookDetail";
+import ContentList from "./pages/ContentList";
 
 function App() {
   return (
@@ -222,6 +223,7 @@ function App() {
       <Route path={"/contact"} element={<Contact />} />
       <Route path={"/book"} element={<BookList />} />
       <Route path={"/book/:id"} element={<BookDetail />} />
+      <Route path={"/content"} element={<ContentList />} />
     </Routes>
   );
 }

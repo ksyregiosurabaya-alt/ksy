@@ -14,6 +14,7 @@ export const contentTypes = [
 ];
 
 export const contentType: any = {
+  all: "Semua",
   reflection: "Renungan",
   news: "Berita",
   spiritual_practice: "Latihan Rohani",

@@ -64,6 +64,62 @@ exports.getNewestContents = async (req, res) => {
   res.json(contents);
 };
 
+exports.getPublishedContent = async (req, res) => {
+  const { page = 1, limit = 10, type = "all" } = req.query;
+  const pageNumber = Number(page);
+  const limitNumber = Number(limit);
+  const skip = (pageNumber - 1) * limitNumber;
+
+  const query = {
+    status: true,
+    isPublished: true,
+  };
+
+  if (type !== "all") {
+    query.type = type;
+  }
+
+  const [contents, total, totalAllDocument, typeCounts] = await Promise.all([
+    Content.find(query).skip(skip).limit(limitNumber).sort({ updatedAt: -1 }),
+    Content.countDocuments(query),
+    Content.countDocuments({
+      status: true,
+      isPublished: true,
+    }),
+    Content.aggregate([
+      {
+        $match: {
+          status: true,
+          isPublished: true,
+        },
+      },
+      {
+        $group: {
+          _id: "$type",
+          count: { $sum: 1 },
+        },
+      },
+      {
+        $sort: { _id: 1 },
+      },
+    ]),
+  ]);
+
+  const formattedTypeCounts = [
+    { name: "all", count: totalAllDocument },
+    ...typeCounts.map((item) => ({
+      name: item._id,
+      count: item.count,
+    })),
+  ];
+
+  res.json({
+    contents,
+    totalPages: Math.ceil(total / limitNumber),
+    typeCounts: formattedTypeCounts,
+  });
+};
+
 exports.getContentById = async (req, res) => {
   const content = await Content.findOne({ _id: req.params.id, status: true });
   res.json(content);

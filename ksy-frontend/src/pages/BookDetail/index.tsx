@@ -4,16 +4,13 @@ import type { AxiosError } from "axios";
 import api from "../../utils/api";
 import { useSnackbar } from "../../context/Snackbar";
 import type { Book, BookPage } from "../../interfaces/book";
-import FormControl from "@mui/material/FormControl";
-import OutlinedInput from "@mui/material/OutlinedInput";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import dayjs from "dayjs";
 import { StaticPageSkeleton } from "../../components/StaticPageSkeleton";
 import Button from "@mui/material/Button";
 import { bookPath, memberLoginPath } from "../../constants/navigation";
-import ArrowBackIosIcon from "@mui/icons-material/ArrowBackIos";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { isMemberAuthenticated } from "../../utils/auth";
+import { PaginationPage } from "../../components/PaginationPage";
 
 export default function BookDetail() {
   const { id } = useParams();
@@ -41,6 +38,10 @@ export default function BookDetail() {
   }, [id, page]);
 
   const fetchBookById = async (id?: string) => {
+    if (page === 0) {
+      return;
+    }
+
     try {
       setLoading(true);
       const bookDetail = await api.get(`/public/book/${id}`);
@@ -55,6 +56,10 @@ export default function BookDetail() {
   };
 
   const fetchBookPageByBookId = async (bookId?: string) => {
+    if (page === 0) {
+      return;
+    }
+
     try {
       setLoading(true);
       const bookPageDetail = await api.get(`/public/book/pages/${bookId}`, {
@@ -126,62 +131,11 @@ export default function BookDetail() {
           >
             KEMBALI KE DAFTAR
           </Button>
-          <div className="flex items-center mx-auto gap-4 md:gap-6">
-            <Button
-              color="inherit"
-              className={`w-full md:w-max text-[#1D2025] ${page <= 1 && "invisible"}`}
-              variant="text"
-              size="large"
-              style={{ borderRadius: "100px" }}
-              startIcon={<ArrowBackIosIcon />}
-              onClick={() => setPage((page) => Math.max(1, page - 1))}
-            >
-              <span className="hidden md:inline">SEBELUMNYA</span>
-            </Button>
-            <form autoComplete="off">
-              <FormControl variant="outlined" className="w-15">
-                <OutlinedInput
-                  name="page"
-                  type="text"
-                  inputProps={{
-                    inputMode: "numeric",
-                    pattern: "[0-9]*",
-                  }}
-                  value={page}
-                  onChange={(event) => {
-                    const value = event.target.value;
-                    if (/^\d*$/.test(value)) {
-                      const number = Number(value);
-
-                      if (number <= totalPages) {
-                        setPage(number);
-                      }
-                    }
-                  }}
-                  sx={{
-                    "& input": {
-                      textAlign: "center",
-                      backgroundColor: "primary.light",
-                    },
-                  }}
-                />
-              </FormControl>
-            </form>
-            <span className="text-lg font-medium whitespace-nowrap">
-              / {totalPages}
-            </span>
-            <Button
-              color="inherit"
-              className={`w-full md:w-max text-[#1D2025] ${page === totalPages && "invisible"}`}
-              variant="text"
-              size="large"
-              style={{ borderRadius: "100px" }}
-              endIcon={<ArrowForwardIosIcon />}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            >
-              <span className="hidden md:inline">SELANJUTNYA</span>
-            </Button>
-          </div>
+          <PaginationPage
+            page={page}
+            totalPages={totalPages}
+            setPage={setPage}
+          />
         </div>
       </div>
     </PrimaryLayout>
