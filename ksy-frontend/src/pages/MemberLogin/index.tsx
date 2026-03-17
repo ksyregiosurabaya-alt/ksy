@@ -65,7 +65,7 @@ export default function MemberLogin() {
       </Box>
 
       <Box className="flex flex-col items-center justify-center flex-1 px-6">
-        <h1 className="text-3xl font-coiny">Anggota KSY</h1>
+        <h1 className="text-3xl mb-2">Anggota KSY</h1>
         <p>Silahkan masukkan Email dan Kata Sandi Anda</p>
         <Box
           className="flex flex-col gap-6 rounded-xl my-8 p-6 w-full md:w-100 border border-[#C6C6C6] shadow-lg"

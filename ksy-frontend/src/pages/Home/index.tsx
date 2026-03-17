@@ -50,7 +50,7 @@ export default function Home() {
       <div className="relative">
         {banner.length > 0 ? <Slider imageUrls={banner} /> : <BannerSkeleton />}
         <div className="flex flex-col justify-self-center w-full max-w-360 px-6 text-white absolute top-[40%]">
-          <h1 className="text-3xl md:text-5xl font-coiny">Selamat Datang !</h1>
+          <h1 className="text-3xl md:text-5xl">Selamat Datang !</h1>
           <p className="md:text-2xl max-w-138 leading-relaxed my-4 md:my-8">
             Bergabunglah dengan <b>Komunitas Sahabat Yesus Surabaya</b> dan
             dapatkan inspirasi rohani setiap hari
@@ -69,7 +69,7 @@ export default function Home() {
         </div>
       </div>
       <div className="flex flex-col justify-self-center w-full max-w-360 px-6 mb-10">
-        <h2 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
+        <h2 className="text-2xl md:text-[40px] text-center mt-10 mb-6">
           Sekilas Tentang KSY
         </h2>
         <div className="flex flex-col md:flex-row gap-10 items-center">
@@ -105,10 +105,10 @@ export default function Home() {
       </div>
       {newestContent.length > 0 && (
         <div className="flex flex-col justify-self-center w-full max-w-360 px-6 mb-15">
-          <h2 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
+          <h2 className="text-2xl md:text-[40px] text-center mt-10 mb-6">
             Terbaru di KSY
           </h2>
-          <div className="flex gap-6 overflow-x-auto pb-4 -mx-10 px-10 md:grid md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-8 md:overflow-visible md:mx-0 md:px-0 mb-10 justify-items-center">
+          <div className="flex gap-6 overflow-x-auto pb-4 -mx-10 px-6 md:grid md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-8 md:overflow-visible md:mx-0 md:px-0 mb-10 justify-items-center">
             {newestContent.map((content) => (
               <Card
                 key={content.title}

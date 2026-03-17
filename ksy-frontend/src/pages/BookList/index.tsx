@@ -94,7 +94,7 @@ export default function BookList() {
         className="h-75 md:h-100 w-full object-cover"
       />
       <div className="flex flex-col justify-self-center w-full max-w-360 px-6 mb-10">
-        <h1 className="text-2xl md:text-[40px] font-coiny text-center mt-10 mb-6">
+        <h1 className="text-2xl md:text-[40px] text-center mt-10 mb-6">
           Daftar Buku KSY
         </h1>
         <p className="leading-relaxed text-justify mb-10">

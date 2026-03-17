@@ -2,14 +2,14 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Coiny";
-  src: url("/fonts/Coiny-Regular.woff2") format("woff2");
+  font-family: "Geologica";
+  src: url("/fonts/Geologica.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 @theme {
-  --font-coiny: "Coiny", system-ui;
+  --font-geologica: "Geologica", system-ui;
 }
 
 body {
@@ -18,6 +18,13 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Geologica";
+  font-weight: bold;
 }
 
 #root {

@@ -120,6 +120,15 @@ exports.getPublishedContent = async (req, res) => {
   });
 };
 
+exports.getPublishedContentById = async (req, res) => {
+  const content = await Content.findOne({
+    _id: req.params.id,
+    status: true,
+    isPublished: true,
+  });
+  res.json(content);
+};
+
 exports.getContentById = async (req, res) => {
   const content = await Content.findOne({ _id: req.params.id, status: true });
   res.json(content);

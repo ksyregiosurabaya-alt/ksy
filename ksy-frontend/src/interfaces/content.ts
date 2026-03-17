@@ -16,4 +16,5 @@ export interface Content {
   isPublished: boolean;
   createdBy: string;
   updatedBy: string;
+  updatedAt: string;
 }

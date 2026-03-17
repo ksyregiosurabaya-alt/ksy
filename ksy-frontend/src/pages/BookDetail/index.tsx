@@ -96,9 +96,7 @@ export default function BookDetail() {
           />
         </div>
         <div className="flex flex-col md:ml-70 mt-6">
-          <h1 className="text-2xl md:text-[40px] font-coiny">
-            {bookDetails?.title}
-          </h1>
+          <h1 className="text-2xl md:text-[40px]">{bookDetails?.title}</h1>
           <div className="flex flex-col md:flex-row justify-between">
             <p>Pengarang: {bookDetails?.author || "-"}</p>
             <p>
