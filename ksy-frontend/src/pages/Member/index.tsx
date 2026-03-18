@@ -12,6 +12,8 @@ import { useLoading } from "../../context/Loading";
 import type { Member } from "../../interfaces/member";
 import api from "../../utils/api";
 import { internalPath } from "../../constants/navigation";
+import dayjs from "dayjs";
+import { memberStatus } from "../../constants/member";
 
 export default function Member() {
   const navigate = useNavigate();
@@ -38,40 +40,48 @@ export default function Member() {
         params.api.getRowIndexRelativeToVisibleRows(params.id) +
         1,
     },
-    { field: "name", headerName: "Nama", flex: 1 },
-    { field: "email", headerName: "Email", flex: 1 },
+    { field: "name", headerName: "Nama", width: 150 },
+    { field: "email", headerName: "Email", width: 150 },
+    { field: "placeOfBirth", headerName: "Tempat Lahir", width: 125 },
     {
-      field: "status",
-      headerName: "Status",
-      flex: 1,
-      renderCell: (params) =>
-        params.value ? (
-          <Chip
-            label="Aktif"
-            color="success"
-            variant="filled"
-            sx={{ fontWeight: "bold" }}
-          />
-        ) : (
-          <Chip
-            label="Tidak Aktif"
-            color="error"
-            variant="filled"
-            sx={{ fontWeight: "bold" }}
-          />
-        ),
+      field: "dateOfBirth",
+      headerName: "Tanggal Lahir",
+      width: 125,
+      valueGetter: (_, row) =>
+        dayjs(row.dateOfBirth).format("DD MMM YYYY") || "-",
     },
+    { field: "address", headerName: "Alamat", width: 150 },
+    { field: "phoneNumber", headerName: "No Telepon", width: 150 },
+    {
+      field: "joinDate",
+      headerName: "Tanggal Bergabung",
+      width: 125,
+      valueGetter: (_, row) => dayjs(row.joinDate).format("DD MMM YYYY") || "-",
+    },
+    {
+      field: "memberStatus",
+      headerName: "Status Anggota",
+      width: 150,
+      valueFormatter: (value) => memberStatus[value],
+      renderCell: (params) => (
+        <Chip
+          label={memberStatus[params.value as keyof typeof memberStatus]}
+          color={params.value === "inaugurated" ? "success" : "default"}
+          variant="filled"
+          sx={{ fontWeight: "bold" }}
+        />
+      ),
+    },
+    { field: "position", headerName: "Jabatan & Area", width: 300 },
     {
       field: "createdBy",
       headerName: "Dibuat Oleh",
       valueGetter: (_, row) => row.createdBy?.name || "Sistem",
-      flex: 1,
     },
     {
       field: "updatedBy",
       headerName: "Diperbaharui Oleh",
       valueGetter: (_, row) => row.updatedBy?.name || "-",
-      flex: 1,
     },
     {
       field: "action",

@@ -64,8 +64,21 @@ exports.createMember = async (req, res) => {
 exports.getMembers = async (req, res) => {
   const members = await Member.find({ status: true })
     .populate("createdBy", "name")
-    .populate("updatedBy", "name");
-  res.json(members);
+    .populate("updatedBy", "name")
+    .lean();
+
+  const formatted = members.map((member) => {
+    const position = (member.positions || [])
+      .map((position, index) => `${position} - ${member.areas?.[index] || ""}`)
+      .join(" | ");
+
+    return {
+      ...member,
+      position,
+    };
+  });
+
+  res.json(formatted);
 };
 
 exports.getMemberById = async (req, res) => {

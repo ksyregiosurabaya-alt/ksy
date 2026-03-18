@@ -4,11 +4,11 @@ import { CustomBreadcrumbs } from "./CustomBreadcrumbs";
 import Loading from "./Loading";
 
 export const Layout = ({ children }: React.PropsWithChildren) => (
-  <Box className="flex">
+  <Box className="flex overflow-y-hidden">
     <Sidebar />
     <Box
       component="main"
-      className="w-full"
+      className="w-full overflow-y-hidden"
       sx={{
         bgcolor: "info.light",
         minHeight: "100vh",

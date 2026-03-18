@@ -3,6 +3,11 @@ export const memberStatusOptions = [
   { value: "notInaugurated", label: "Belum Terlantik" },
 ];
 
+export const memberStatus = {
+  inaugurated: "Terlantik",
+  notInaugurated: "Belum Terlantik",
+};
+
 export const memberPositions = [
   { value: "Ketua Romo Moderator", label: "Ketua Romo Moderator" },
   { value: "Wakil Ketua Romo Moderator", label: "Wakil Ketua Romo Moderator" },
