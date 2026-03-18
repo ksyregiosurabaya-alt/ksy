@@ -83,7 +83,7 @@ export default function Home() {
             src="/summary-ksy.webp"
             alt="Sekilas Tentang KSY"
             loading="lazy"
-            className="w-37.5 h-37.5 md:w-75 md:h-75"
+            className="w-37.5 h-37.5 md:w-75 md:h-75 rounded-[10px]"
           />
           <div className="flex flex-col gap-10">
             <p className="leading-relaxed text-justify">
