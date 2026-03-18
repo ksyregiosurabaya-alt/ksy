@@ -80,7 +80,7 @@ export default function Home() {
         </h2>
         <div className="flex flex-col md:flex-row gap-10 items-center">
           <img
-            src="/summary-ksy.png"
+            src="/summary-ksy.webp"
             alt="Sekilas Tentang KSY"
             loading="lazy"
             className="w-37.5 h-37.5 md:w-75 md:h-75"
