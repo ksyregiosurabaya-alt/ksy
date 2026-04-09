@@ -4,6 +4,7 @@ import { AxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
 import api from "../../utils/api";
 import { internalPath } from "../../constants/navigation";
+import { PasswordField } from "../../components/PasswordField";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -69,11 +70,9 @@ export default function Login() {
           disabled={loading}
           onChange={(event) => setUsername(event.target.value)}
         />
-        <TextField
-          label="Kata Sandi"
-          type="password"
-          required
+        <PasswordField
           disabled={loading}
+          required
           onChange={(event) => setPassword(event.target.value)}
         />
         <Button

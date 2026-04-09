@@ -12,6 +12,7 @@ import { ActionForm } from "../../components/ActionForm";
 import dayjs from "dayjs";
 import { PositionForm } from "../../components/PositionForm";
 import { internalPath } from "../../constants/navigation";
+import { memberStatus } from "../../constants/member";
 
 export default function ViewMember() {
   const { loading } = useLoading();
@@ -82,7 +83,7 @@ export default function ViewMember() {
         />
         <TextField
           label="Status Anggota"
-          value={memberForm.memberStatus}
+          value={memberStatus[memberForm.memberStatus]}
           disabled
         />
         <Box className="flex flex-row flex-nowrap items-center gap-4">

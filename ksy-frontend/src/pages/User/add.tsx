@@ -10,6 +10,7 @@ import type { UserFormProps } from "../../interfaces/user";
 import { useLoading } from "../../context/Loading";
 import { ActionForm } from "../../components/ActionForm";
 import { internalPath } from "../../constants/navigation";
+import { PasswordField } from "../../components/PasswordField";
 
 export default function AddUser() {
   const navigate = useNavigate();
@@ -64,11 +65,9 @@ export default function AddUser() {
             setUserForm({ ...userForm, username: event.target.value })
           }
         />
-        <TextField
-          label="Kata Sandi"
-          type="password"
-          required
+        <PasswordField
           disabled={loading}
+          required
           onChange={(event) =>
             setUserForm({ ...userForm, password: event.target.value })
           }

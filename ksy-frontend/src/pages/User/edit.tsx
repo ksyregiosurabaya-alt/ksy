@@ -10,6 +10,7 @@ import { useSnackbar } from "../../context/Snackbar";
 import { useLoading } from "../../context/Loading";
 import { ActionForm } from "../../components/ActionForm";
 import { internalPath } from "../../constants/navigation";
+import { PasswordField } from "../../components/PasswordField";
 
 export default function EditUser() {
   const navigate = useNavigate();
@@ -100,21 +101,18 @@ export default function EditUser() {
             setUserForm({ ...userForm, username: event.target.value })
           }
         />
-        <TextField
-          label="Kata Sandi"
-          type="password"
-          error={isPasswordMismatch}
+        <PasswordField
           disabled={loading}
+          error={isPasswordMismatch}
           onChange={(event) =>
             setUserForm({ ...userForm, password: event.target.value })
           }
         />
-        <TextField
+        <PasswordField
           label="Konfirmasi Kata Sandi"
-          type="password"
+          disabled={loading}
           error={isPasswordMismatch}
           helperText={isPasswordMismatch && "Kata sandi tidak cocok"}
-          disabled={loading}
           onChange={(event) =>
             setUserForm({ ...userForm, confirmPassword: event.target.value })
           }
