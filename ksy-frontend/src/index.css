@@ -32,9 +32,18 @@ h3 {
   width: 100%;
 }
 
+.prose p {
+  margin: 0;
+}
+
+.prose p:empty {
+  min-height: 1.5em;
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
+  margin: 0;
 }
 
 .prose img[style*="text-align: center"] {
@@ -51,4 +60,14 @@ h3 {
 .prose img[style*="text-align: left"] {
   display: block;
   margin-left: 0;
+}
+
+.prose table {
+  border: 1px solid #ddd;
+}
+
+.prose table th,
+.prose table td {
+  border: 1px solid #ddd;
+  padding: 8px;
 }

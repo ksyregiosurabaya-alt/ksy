@@ -63,7 +63,7 @@ export default function ContentDetail() {
             <div className="bg-[#f2f2f2] my-10 rounded-[10px]">
               {contentDetails ? (
                 <div
-                  className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 p-6"
+                  className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 p-6 whitespace-pre-wrap"
                   dangerouslySetInnerHTML={{ __html: contentDetails.content }}
                 />
               ) : (

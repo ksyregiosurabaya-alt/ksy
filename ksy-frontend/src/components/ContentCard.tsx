@@ -25,7 +25,7 @@ export const ContentCard = ({ content }: ContentCardProps) => (
     <div className="p-6 shadow-lg">
       <h2 className="text-xl font-bold mb-3">{content.title}</h2>
       <div
-        className="mb-6 line-clamp-3 [&_img]:hidden"
+        className="mb-6 line-clamp-3 [&_img]:hidden whitespace-pre-wrap"
         dangerouslySetInnerHTML={{ __html: content.content }}
       />
       <Button

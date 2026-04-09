@@ -109,7 +109,7 @@ export default function BookDetail() {
         <div className="bg-[#f2f2f2] my-10 rounded-[10px]">
           {bookPage ? (
             <div
-              className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 p-6"
+              className="prose prose-img:inline-block flex flex-col justify-self-center w-full max-w-360 p-6 whitespace-pre-wrap"
               dangerouslySetInnerHTML={{ __html: bookPage.content }}
             />
           ) : (
