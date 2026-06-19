@@ -16,7 +16,6 @@ export const memberPositions = [
   { value: "Sekretaris 1 Regional", label: "Sekretaris 1 Regional" },
   { value: "Sekretaris 2 Regional", label: "Sekretaris 2 Regional" },
   { value: "Bendahara Regional", label: "Bendahara Regional" },
-  { value: "Bendahara", label: "Bendahara" },
   { value: "Ketua Komisi Pengembangan", label: "Ketua Komisi Pengembangan" },
   {
     value: "Wakil Ketua Komisi Pengembangan",
