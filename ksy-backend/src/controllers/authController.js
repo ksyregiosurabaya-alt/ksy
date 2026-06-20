@@ -21,7 +21,7 @@ const createTokenMember = (member) => {
 exports.login = async (req, res) => {
   const { username, password } = req.body;
 
-  const user = await User.findOne({ username });
+  const user = await User.findOne({ username, status: true });
   if (!user) return res.status(400).json({ msg: "Invalid credentials" });
 
   if (!user.status) return res.status(403).json({ msg: "User inactive" });
@@ -43,7 +43,7 @@ exports.login = async (req, res) => {
 exports.memberLogin = async (req, res) => {
   const { email, password } = req.body;
 
-  const member = await Member.findOne({ email });
+  const member = await Member.findOne({ email, status: true });
   if (!member) return res.status(400).json({ msg: "Invalid credentials" });
 
   if (!member.status) return res.status(403).json({ msg: "Member inactive" });
