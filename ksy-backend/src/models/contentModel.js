@@ -4,7 +4,7 @@ const ContentSchema = new Schema(
   {
     type: {
       type: String,
-      enum: ["reflection", "news", "spiritual_practice"],
+      enum: ["reflection", "news", "spiritual_practice", "article"],
       required: true,
     },
     title: { type: String, required: true, maxlength: 200 },

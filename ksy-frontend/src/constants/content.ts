@@ -11,6 +11,10 @@ export const contentTypes = [
     value: "spiritual_practice",
     text: "Latihan Rohani",
   },
+  {
+    value: "article",
+    text: "Artikel",
+  },
 ];
 
 export const contentType: any = {
@@ -18,4 +22,5 @@ export const contentType: any = {
   reflection: "Renungan",
   news: "Berita",
   spiritual_practice: "Latihan Rohani",
+  article: "Artikel",
 };
