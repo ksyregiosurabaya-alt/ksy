@@ -64,6 +64,7 @@ h3 {
 
 .prose table {
   border: 1px solid #ddd;
+  width: auto !important;
 }
 
 .prose table th,
