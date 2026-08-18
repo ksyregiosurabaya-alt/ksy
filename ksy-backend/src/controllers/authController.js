@@ -46,7 +46,10 @@ exports.login = async (req, res) => {
 exports.memberLogin = async (req, res) => {
   const { email, password } = req.body;
 
-  const member = await Member.findOne({ email, status: true });
+  const member = await Member.findOne({
+    email: { $regex: `^${email}$`, $options: "i" },
+    status: true,
+  });
   if (!member) return res.status(400).json({ msg: "Invalid credentials" });
 
   if (!member.status) return res.status(403).json({ msg: "Member inactive" });
